@@ -182,3 +182,6 @@ section > h2 { text-align: center; }
   html { scroll-behavior: auto; }
   .badges a { transition: none; }
 }
+@media (prefers-color-scheme: dark) {
+  .hero-shot img, .phones img { border-color: #35304f; }
+}
