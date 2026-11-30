@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Builds the sennit.app pages from one template and two string tables.
+
+    python3 build.py
+
+Writes index.html (English), de/index.html (German), the redirect pages and
+sitemap.xml. Edit the strings below, run it, commit the output: GitHub Pages
+serves the repository as it is, there is no build step on the server.
+"""
+
+import datetime
+import html
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = 'https://sennit.app'
+APP_STORE = 'https://apps.apple.com/app/sennit-messenger/id6804951341'
+PLAY = 'https://play.google.com/store/apps/details?id=com.bostrot.weft'
+GITHUB = 'https://github.com/bostrot/sennit'
+RELEASES = 'https://github.com/bostrot/sennit/releases/latest'
+LEGAL = 'https://erictrenkel.com/apps/sennit/'
+PRIVACY = LEGAL + 'privacy.html'
+TERMS = LEGAL + 'terms.html'
+IMPRINT = 'https://erictrenkel.com/imprint.html'
+MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
+
+NETWORKS = [
+    ('WhatsApp', '#25D366'), ('Signal', '#3A76F0'), ('Telegram', '#2AABEE'),
+    ('Instagram', '#E1306C'), ('Messenger', '#0084FF'), ('LinkedIn', '#0A66C2'),
+    ('Discord', '#5865F2'), ('Slack', '#611F69'), ('Google Messages', '#1B72E8'),
+    ('Google Chat', '#1A73E8'), ('Bluesky', '#0085FF'), ('Mattermost', '#1C58D9'),
+    ('Kleinanzeigen', '#1D4B00'), ('SMS', '#B0742A'), ('Matrix', '#0DBD8B'),
+]
+
+# Feature icons: 24x24 strokes, drawn here so the page loads no icon font.
+ICONS = {
+    'inbox': '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+    'merge': '<path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6"/><path d="M18 3v6a6 6 0 0 1-6 6"/><circle cx="12" cy="15" r="1"/>',
+    'ai': '<path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    'lock': '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    'bell': '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    'poll': '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    'broadcast': '<path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+    'devices': '<rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/>',
+}
+
+STRINGS = {
+    'en': {
+        'path': '/',
+        'title': 'Sennit – one inbox for all your messengers',
+        'description': 'Sennit is an open-source messenger that brings WhatsApp, Signal, Telegram, Instagram, LinkedIn and more into one private inbox, through Matrix bridges on your own server.',
+        'skip': 'Skip to content',
+        'nav_features': 'Features', 'nav_privacy': 'Privacy', 'nav_download': 'Download',
+        'tagline': 'Every conversation, one thread.',
+        'hero': 'One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, end-to-end encrypted, open source.',
+        'beta': 'Android is in public beta.',
+        'desktop_link': 'Desktop downloads',
+        'shot_alt': 'Sennit inbox with chats from WhatsApp, Signal and Telegram',
+        'video_title': 'See it in 46 seconds',
+        'video_note': 'Demo data, real app. The voice-over is AI-generated.',
+        'video_fallback': 'Your browser cannot play this video.',
+        'networks_title': 'Bring the networks you already use',
+        'networks_note': 'Each network connects through a bridge on your Matrix homeserver. Scan a QR code in the app and you are in.',
+        'features_title': 'Everything in one place, nothing in anyone else’s',
+        'features': [
+            ('inbox', 'One inbox via Matrix bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn, Kleinanzeigen and more, sorted into one list, with a rail to filter by network.'),
+            ('merge', 'Merged contacts', 'The same person on three networks becomes one chat. Every bubble keeps its badge, so you know where a reply goes.'),
+            ('ai', 'AI replies and drafts', 'Reply suggestions and drafts that sound like you, from a model on your device or your own OpenAI-compatible endpoint.'),
+            ('lock', 'Private by design', 'End-to-end encryption, on-device AI and search, self-hostable. No Sennit cloud, no account with us, no ads.'),
+            ('bell', 'Reminders and scheduling', 'Remind yourself about a message, or schedule one to go out later.'),
+            ('poll', 'Polls and any emoji', 'Ask the group with a poll and react with any emoji, synced across your devices.'),
+            ('broadcast', 'Broadcast lists', 'Send one message to a saved list of chats, each delivered on its own.'),
+            ('devices', 'Desktop, mobile and web', 'Android, iOS, macOS, Windows and Linux, plus Sennit Web: your chats in any browser, served from your phone.'),
+        ],
+        'showcase_title': 'Made for big screens, too',
+        'showcase_text': 'Two panes, right-click menus, hover actions and keyboard shortcuts on the desktop. The same chats, the same merged threads.',
+        'desktop_alt': 'Sennit on the desktop: the inbox next to a merged chat with Anna across WhatsApp, Signal and Telegram',
+        'privacy_title': 'Your server. Your bridges. Your data.',
+        'privacy_points': [
+            'Sennit is the client. Messages live on the Matrix homeserver you run, never on ours.',
+            'End-to-end encrypted with device verification, cross-signing and key backup.',
+            'Voice transcription, semantic search and AI can run entirely on your device.',
+            'No analytics unless you opt in. No ads, no tracking, and this website sets no cookies.',
+            'Open source under AGPL-3.0. Read it, build it, host it.',
+        ],
+        'how_title': 'How it works',
+        'how': [
+            ('Run a homeserver', 'Synapse or any Matrix server you control, at home or on a VPS.'),
+            ('Add bridges', 'mautrix bridges for WhatsApp, Signal, Telegram and the rest.'),
+            ('Sign in to Sennit', 'It finds your bridges and walks you through each login.'),
+        ],
+        'how_link': 'Server setup guide on GitHub',
+        'pro_title': 'Free to message. Pro if you want the extras.',
+        'pro_text': 'Every network, merged chats, calls, SMS, search and backups are free. Sennit Pro is a one-time purchase, no subscription, for AI replies, semantic search, voice transcription, the MCP server and the smart-home integrations. Building from source gets you everything.',
+        'download_title': 'Get Sennit',
+        'phones': 'Phones and tablets',
+        'desktop': 'Desktop',
+        'mac': 'macOS with Homebrew',
+        'other_desktop': 'Windows, Linux and macOS builds are on every GitHub release.',
+        'releases': 'GitHub releases',
+        'source': 'Source code',
+        'room': 'Say hi in our Matrix room',
+        'copy': 'Copy',
+        'copied': 'Copied',
+        'privacy': 'Privacy policy', 'terms': 'AI terms', 'imprint': 'Imprint', 'support': 'Support',
+        'license': 'Open source under AGPL-3.0',
+        'lang_other': ('de', '/de/', 'Deutsch'),
+        'badge_apple': 'Download on the App Store', 'badge_play': 'Get it on Google Play',
+    },
+    'de': {
+        'path': '/de/',
+        'title': 'Sennit – ein Posteingang für alle Messenger',
+        'description': 'Sennit ist ein Open-Source-Messenger, der WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einem privaten Posteingang vereint, über Matrix-Bridges auf deinem eigenen Server.',
+        'skip': 'Zum Inhalt springen',
+        'nav_features': 'Funktionen', 'nav_privacy': 'Datenschutz', 'nav_download': 'Download',
+        'tagline': 'Jedes Gespräch, ein Faden.',
+        'hero': 'Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Ende-zu-Ende-verschlüsselt, Open Source.',
+        'beta': 'Android ist in der öffentlichen Beta.',
+        'desktop_link': 'Für den Desktop',
+        'shot_alt': 'Sennit-Posteingang mit Chats aus WhatsApp, Signal und Telegram',
+        'video_title': 'In 46 Sekunden erklärt',
+        'video_note': 'Echte App, Demodaten. Die Stimme ist KI-generiert. Video auf Englisch.',
+        'video_fallback': 'Dein Browser kann dieses Video nicht abspielen.',
+        'networks_title': 'Bring die Netzwerke mit, die du schon nutzt',
+        'networks_note': 'Jedes Netzwerk verbindet sich über eine Bridge auf deinem Matrix-Homeserver. QR-Code in der App scannen, fertig.',
+        'features_title': 'Alles an einem Ort, nichts bei anderen',
+        'features': [
+            ('inbox', 'Ein Posteingang über Matrix-Bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn, Kleinanzeigen und mehr in einer Liste, mit einer Leiste zum Filtern nach Netzwerk.'),
+            ('merge', 'Zusammengeführte Kontakte', 'Dieselbe Person in drei Netzwerken wird ein Chat. Jede Nachricht behält ihr Abzeichen, damit du weißt, wohin deine Antwort geht.'),
+            ('ai', 'KI-Antworten und Entwürfe', 'Antwortvorschläge und Entwürfe, die nach dir klingen, von einem Modell auf deinem Gerät oder deinem eigenen OpenAI-kompatiblen Endpunkt.'),
+            ('lock', 'Privat von Grund auf', 'Ende-zu-Ende-Verschlüsselung, KI und Suche auf dem Gerät, selbst hostbar. Keine Sennit-Cloud, kein Konto bei uns, keine Werbung.'),
+            ('bell', 'Erinnerungen und Planen', 'Lass dich an eine Nachricht erinnern oder plane eine für später.'),
+            ('poll', 'Umfragen und jedes Emoji', 'Frag die Gruppe per Umfrage und reagiere mit jedem Emoji, synchron auf all deinen Geräten.'),
+            ('broadcast', 'Broadcast-Listen', 'Eine Nachricht an eine gespeicherte Liste von Chats, jede einzeln zugestellt.'),
+            ('devices', 'Desktop, Handy und Web', 'Android, iOS, macOS, Windows und Linux, dazu Sennit Web: deine Chats in jedem Browser, direkt vom Handy.'),
+        ],
+        'showcase_title': 'Auch für große Bildschirme',
+        'showcase_text': 'Zwei Spalten, Rechtsklick-Menüs, Hover-Aktionen und Tastenkürzel auf dem Desktop. Dieselben Chats, dieselben zusammengeführten Verläufe.',
+        'desktop_alt': 'Sennit auf dem Desktop: der Posteingang neben einem zusammengeführten Chat mit Anna über WhatsApp, Signal und Telegram',
+        'privacy_title': 'Dein Server. Deine Bridges. Deine Daten.',
+        'privacy_points': [
+            'Sennit ist der Client. Nachrichten liegen auf deinem Matrix-Homeserver, nie bei uns.',
+            'Ende-zu-Ende-verschlüsselt, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup.',
+            'Sprach-Transkription, semantische Suche und KI können komplett auf deinem Gerät laufen.',
+            'Keine Statistik ohne deine Zustimmung. Keine Werbung, kein Tracking, und diese Website setzt keine Cookies.',
+            'Open Source unter AGPL-3.0. Lesen, bauen, selbst hosten.',
+        ],
+        'how_title': 'So funktioniert’s',
+        'how': [
+            ('Homeserver betreiben', 'Synapse oder ein anderer Matrix-Server unter deiner Kontrolle, zu Hause oder auf einem VPS.'),
+            ('Bridges hinzufügen', 'mautrix-Bridges für WhatsApp, Signal, Telegram und den Rest.'),
+            ('Bei Sennit anmelden', 'Die App findet deine Bridges und führt dich durch jede Anmeldung.'),
+        ],
+        'how_link': 'Server-Anleitung auf GitHub',
+        'pro_title': 'Kostenlos schreiben. Pro für die Extras.',
+        'pro_text': 'Alle Netzwerke, zusammengeführte Chats, Anrufe, SMS, Suche und Backups sind kostenlos. Sennit Pro ist ein einmaliger Kauf ohne Abo, für KI-Antworten, semantische Suche, Sprach-Transkription, den MCP-Server und die Smart-Home-Integrationen. Wer aus dem Quellcode baut, bekommt alles.',
+        'download_title': 'Sennit holen',
+        'phones': 'Smartphones und Tablets',
+        'desktop': 'Desktop',
+        'mac': 'macOS mit Homebrew',
+        'other_desktop': 'Builds für Windows, Linux und macOS liegen jedem GitHub-Release bei.',
+        'releases': 'GitHub-Releases',
+        'source': 'Quellcode',
+        'room': 'Sag Hallo in unserem Matrix-Raum',
+        'copy': 'Kopieren',
+        'copied': 'Kopiert',
+        'privacy': 'Datenschutz', 'terms': 'KI-Bedingungen', 'imprint': 'Impressum', 'support': 'Support',
+        'license': 'Open Source unter AGPL-3.0',
+        'lang_other': ('en', '/', 'English'),
+        'badge_apple': 'Laden im App Store', 'badge_play': 'Jetzt bei Google Play',
+    },
+}
+
+
+def e(text):
+    return html.escape(text, quote=True)
+
+
+def icon(name):
+    return (f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
+def badges(s, prefix):
+    return f'''<div class="badges">
+        <a href="{APP_STORE}"><img src="{prefix}assets/badge-app-store.svg" width="144" height="48" alt="{e(s['badge_apple'])}"></a>
+        <a href="{PLAY}"><img src="{prefix}assets/badge-google-play.webp" width="161" height="48" alt="{e(s['badge_play'])}"></a>
+      </div>'''
+
+
+def page(lang):
+    s = STRINGS[lang]
+    p = '../' if lang != 'en' else ''
+    url = SITE + s['path']
+    other_lang, other_path, other_name = s['lang_other']
+    features = '\n'.join(
+        f'''        <li class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></li>'''
+        for i, t, d in s['features'])
+    networks = '\n'.join(
+        f'        <li style="--c:{c}">{e(n)}</li>' for n, c in NETWORKS)
+    points = '\n'.join(f'          <li>{e(t)}</li>' for t in s['privacy_points'])
+    how = '\n'.join(
+        f'        <li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in s['how'])
+    shot = f'{p}assets/phone-{lang}'
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(s['title'])}</title>
+<meta name="description" content="{e(s['description'])}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}/">
+<link rel="alternate" hreflang="de" href="{SITE}/de/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="{e(s['title'])}">
+<meta property="og:description" content="{e(s['description'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{'de_DE' if lang == 'de' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(s['title'])}">
+<meta name="twitter:description" content="{e(s['description'])}">
+<meta name="twitter:image" content="{SITE}/assets/og.jpg">
+<meta name="apple-itunes-app" content="app-id=6804951341">
+<link rel="icon" href="{p}favicon.ico" sizes="32x32">
+<link rel="icon" href="{p}assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+<link rel="stylesheet" href="{p}style.css">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sennit","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, macOS, Windows, Linux","url":"{SITE}/","image":"{SITE}/assets/icon-512.png","offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"{GITHUB}"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{e(s['skip'])}</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="{s['path']}"><img src="{p}assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li class="hide-s"><a href="#features">{e(s['nav_features'])}</a></li>
+      <li class="hide-s"><a href="#privacy">{e(s['nav_privacy'])}</a></li>
+      <li><a href="#download">{e(s['nav_download'])}</a></li>
+      <li><a href="{GITHUB}" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+      <li><a class="lang" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{other_lang.upper()}</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>{e(s['tagline'])}</h1>
+      <p class="lead">{e(s['hero'])}</p>
+      {badges(s, p)}
+      <p class="small">{e(s['beta'])} <a href="#download">{e(s['desktop_link'])} →</a></p>
+    </div>
+    <div class="hero-shot">
+      <picture>
+        <source srcset="{shot}-03_inbox_dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="{shot}-01_inbox_light.webp" width="440" height="956" alt="{e(s['shot_alt'])}" fetchpriority="high">
+      </picture>
+    </div>
+  </section>
+
+  <section class="video wrap" aria-labelledby="video-title">
+    <h2 id="video-title">{e(s['video_title'])}</h2>
+    <div class="frame">
+      <video controls playsinline preload="none" poster="{p}assets/sennit-intro-poster.webp" width="1280" height="720">
+        <source src="{p}assets/sennit-intro.webm" type="video/webm">
+        <source src="{p}assets/sennit-intro.mp4" type="video/mp4">
+        {e(s['video_fallback'])}
+      </video>
+    </div>
+    <p class="small center">{e(s['video_note'])}</p>
+  </section>
+
+  <section class="networks wrap" aria-labelledby="net-title">
+    <h2 id="net-title">{e(s['networks_title'])}</h2>
+    <ul class="chips">
+{networks}
+    </ul>
+    <p class="center muted">{e(s['networks_note'])}</p>
+  </section>
+
+  <section id="features" class="wrap" aria-labelledby="feat-title">
+    <h2 id="feat-title">{e(s['features_title'])}</h2>
+    <ul class="grid">
+{features}
+    </ul>
+  </section>
+
+  <section class="showcase wrap" aria-labelledby="show-title">
+    <div class="show-text">
+      <h2 id="show-title">{e(s['showcase_title'])}</h2>
+      <p class="muted">{e(s['showcase_text'])}</p>
+    </div>
+    <picture>
+      <source srcset="{p}assets/desktop-dark.webp" media="(prefers-color-scheme: dark)">
+      <img class="desk" src="{p}assets/desktop-light.webp" width="1400" height="900" alt="{e(s['desktop_alt'])}" loading="lazy">
+    </picture>
+    <div class="phones">
+      <img src="{shot}-02_chat_light.webp" width="440" height="956" alt="" loading="lazy">
+      <img src="{shot}-04_chat_dark.webp" width="440" height="956" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy" aria-labelledby="priv-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="priv-title">{e(s['privacy_title'])}</h2>
+        <ul class="checks">
+{points}
+        </ul>
+        <p><a href="{PRIVACY}">{e(s['privacy'])} →</a></p>
+      </div>
+      <div>
+        <h2>{e(s['how_title'])}</h2>
+        <ol class="steps">
+{how}
+        </ol>
+        <p><a href="{GITHUB}#getting-started">{e(s['how_link'])} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pro wrap narrow" aria-labelledby="pro-title">
+    <h2 id="pro-title">{e(s['pro_title'])}</h2>
+    <p class="muted">{e(s['pro_text'])}</p>
+  </section>
+
+  <section id="download" class="download wrap" aria-labelledby="dl-title">
+    <h2 id="dl-title">{e(s['download_title'])}</h2>
+    <div class="dl">
+      <div class="card">
+        <h3>{e(s['phones'])}</h3>
+        {badges(s, p)}
+        <p class="small">{e(s['beta'])}</p>
+      </div>
+      <div class="card">
+        <h3>{e(s['desktop'])}</h3>
+        <p class="small">{e(s['mac'])}</p>
+        <div class="cmd"><code>brew install --cask bostrot/tap/sennit</code><button type="button" data-copy="brew install --cask bostrot/tap/sennit" data-done="{e(s['copied'])}">{e(s['copy'])}</button></div>
+        <p class="small">{e(s['other_desktop'])}</p>
+        <p class="links"><a class="btn" href="{RELEASES}">{e(s['releases'])}</a> <a class="btn ghost" href="{GITHUB}">{e(s['source'])}</a></p>
+      </div>
+    </div>
+    <p class="center"><a href="{MATRIX_ROOM}">{e(s['room'])} →</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="{p}assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="{PRIVACY}">{e(s['privacy'])}</a></li>
+      <li><a href="{TERMS}">{e(s['terms'])}</a></li>
+      <li><a href="{LEGAL}">{e(s['support'])}</a></li>
+      <li><a href="{IMPRINT}">{e(s['imprint'])}</a></li>
+      <li><a href="{GITHUB}">GitHub</a></li>
+      <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
+    </ul>
+    <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {{
+  b.addEventListener('click', function () {{
+    var label = b.textContent;
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {{
+      b.textContent = b.dataset.done;
+      setTimeout(function () {{ b.textContent = label; }}, 1500);
+    }});
+  }});
+}});
+</script>
+</body>
+</html>
+'''
+
+
+def redirect(target, title):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{e(title)} – Sennit</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body><p><a href="{target}">{e(title)}</a></p></body>
+</html>
+'''
+
+
+REDIRECTS = {
+    'privacy': (PRIVACY, 'Privacy policy'),
+    'terms': (TERMS, 'Sennit AI terms'),
+    'support': (LEGAL, 'Support'),
+    'imprint': (IMPRINT, 'Imprint'),
+}
+
+
+def write(path, text):
+    full = os.path.join(HERE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
+def main():
+    write('index.html', page('en'))
+    write('de/index.html', page('de'))
+    for name, (target, title) in REDIRECTS.items():
+        write(f'{name}/index.html', redirect(target, title))
+    today = datetime.date.today().isoformat()
+    urls = '\n'.join(
+        f'  <url><loc>{SITE}{STRINGS[l]["path"]}</loc><lastmod>{today}</lastmod>'
+        f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/>'
+        f'<xhtml:link rel="alternate" hreflang="de" href="{SITE}/de/"/></url>'
+        for l in STRINGS)
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '\n</urlset>\n')
+
+
+if __name__ == '__main__':
+    main()
