@@ -45,15 +45,17 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 ul, ol { margin: 0; padding: 0; }
 
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
-@media (min-width: 640px) { .wrap { padding: 0 28px; } }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 640px) { .wrap { padding-inline: 28px; } }
 .narrow { max-width: 760px; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
 .small { font-size: .9rem; color: var(--muted); }
-section { padding: 56px 0; }
-@media (min-width: 900px) { section { padding: 88px 0; } }
-section > h2 { text-align: center; }
+/* Every section gets the same rhythm: about 80px between sections on phones,
+   120px on wide screens. */
+section { padding-block: 40px; }
+@media (min-width: 900px) { section { padding-block: 60px; } }
+section > h2 { text-align: center; margin-bottom: .8em; }
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 10; background: var(--card); padding: 8px 12px; border-radius: 8px; }
@@ -77,7 +79,7 @@ section > h2 { text-align: center; }
 @media (max-width: 560px) { .hide-s { display: none; } }
 
 /* Hero */
-.hero { display: grid; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 32px; position: relative; }
+.hero { display: grid; gap: 40px; align-items: center; padding-top: 48px; position: relative; }
 .hero::before {
   content: ""; position: absolute; inset: -120px 0 auto; height: 720px; z-index: -1;
   background:
@@ -134,7 +136,8 @@ section > h2 { text-align: center; }
 }
 
 /* Privacy + how */
-.privacy { background: var(--bg2); border-block: 1px solid var(--line); }
+.privacy { background: var(--bg2); border-block: 1px solid var(--line); margin-block: 40px; padding-block: 64px; }
+@media (min-width: 900px) { .privacy { margin-block: 60px; padding-block: 88px; } }
 .two { display: grid; gap: 48px; }
 @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; gap: 72px; } }
 .privacy h2 { text-align: left; }
@@ -174,7 +177,7 @@ section > h2 { text-align: center; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 
 /* Footer */
-.foot { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+.foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0 56px; }
 .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0; }
 .foot a { color: var(--muted); }
 
