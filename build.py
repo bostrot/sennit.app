@@ -23,6 +23,7 @@ PRIVACY = LEGAL + 'privacy.html'
 TERMS = LEGAL + 'terms.html'
 IMPRINT = 'https://erictrenkel.com/imprint.html'
 MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
+MASTODON = 'https://mastodon.social/@sennit'
 
 NETWORKS = [
     ('WhatsApp', '#25D366'), ('Signal', '#3A76F0'), ('Telegram', '#2AABEE'),
@@ -235,6 +236,7 @@ def page(lang):
 <link rel="icon" href="{p}assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="stylesheet" href="{p}style.css">
+<link rel="me" href="{MASTODON}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sennit","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, macOS, Windows, Linux","url":"{SITE}/","image":"{SITE}/assets/icon-512.png","offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"{GITHUB}"}}</script>
 </head>
 <body>
@@ -361,6 +363,7 @@ def page(lang):
       <li><a href="{LEGAL}">{e(s['support'])}</a></li>
       <li><a href="{IMPRINT}">{e(s['imprint'])}</a></li>
       <li><a href="{GITHUB}">GitHub</a></li>
+      <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
       <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
     </ul>
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
