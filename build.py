@@ -24,8 +24,8 @@ PRIVACY = LEGAL + 'privacy.html'
 TERMS = LEGAL + 'terms.html'
 IMPRINT = 'https://erictrenkel.com/imprint.html'
 MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
-MASTODON = 'https://mastodon.social/@sennit'
-BLUESKY = 'https://bsky.app/profile/sennit.app'
+MASTODON = 'https://mastodon.social/@bostrot_dev'
+BLUESKY = 'https://bsky.app/profile/bostrot.com'
 
 # Plausible on analytics.bostrot.com, site "website.sennit.app": the website's
 # own site, apart from the app's "sennit.app". Cookieless; the script sets
