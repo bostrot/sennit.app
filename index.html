@@ -31,6 +31,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="me" href="https://mastodon.social/@sennit">
+<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sennit","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, macOS, Windows, Linux","url":"https://sennit.app/","image":"https://sennit.app/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"https://github.com/bostrot/sennit"}</script>
 </head>
 <body>
@@ -53,8 +58,8 @@
       <h1>Every conversation, one thread.</h1>
       <p class="lead">One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, end-to-end encrypted, open source.</p>
       <div class="badges">
-        <a href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="assets/badge-app-store.svg" width="144" height="48" alt="Download on the App Store"></a>
-        <a href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="assets/badge-google-play.webp" width="161" height="48" alt="Get it on Google Play"></a>
+        <a class="plausible-event-name=App+Store+click" href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="assets/badge-app-store.svg" width="144" height="48" alt="Download on the App Store"></a>
+        <a class="plausible-event-name=Play+click" href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="assets/badge-google-play.webp" width="161" height="48" alt="Get it on Google Play"></a>
       </div>
       <p class="small">Android is in public beta. <a href="#download">Desktop downloads →</a></p>
     </div>
@@ -137,7 +142,8 @@
           <li>Sennit is the client. Messages live on the Matrix homeserver you choose: your own, or our optional community server.</li>
           <li>End-to-end encrypted with device verification, cross-signing and key backup.</li>
           <li>Voice transcription, semantic search and AI can run entirely on your device.</li>
-          <li>No analytics unless you opt in. No ads, no tracking, and this website sets no cookies.</li>
+          <li>No analytics in the app unless you opt in. No ads, no tracking.</li>
+          <li>This website counts visits with Plausible, hosted by us in the EU: no cookies, no personal data.</li>
           <li>Open source under AGPL-3.0. Read it, build it, host it.</li>
         </ul>
         <p><a href="https://erictrenkel.com/apps/sennit/privacy.html">Privacy policy →</a></p>
@@ -165,17 +171,17 @@
       <div class="card">
         <h3>Phones and tablets</h3>
         <div class="badges">
-        <a href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="assets/badge-app-store.svg" width="144" height="48" alt="Download on the App Store"></a>
-        <a href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="assets/badge-google-play.webp" width="161" height="48" alt="Get it on Google Play"></a>
+        <a class="plausible-event-name=App+Store+click" href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="assets/badge-app-store.svg" width="144" height="48" alt="Download on the App Store"></a>
+        <a class="plausible-event-name=Play+click" href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="assets/badge-google-play.webp" width="161" height="48" alt="Get it on Google Play"></a>
       </div>
         <p class="small">Android is in public beta.</p>
       </div>
       <div class="card">
         <h3>Desktop</h3>
         <p class="small">macOS with Homebrew</p>
-        <div class="cmd"><code>brew install --cask bostrot/tap/sennit</code><button type="button" data-copy="brew install --cask bostrot/tap/sennit" data-done="Copied">Copy</button></div>
+        <div class="cmd"><code>brew install --cask bostrot/tap/sennit</code><button type="button" data-copy="brew install --cask bostrot/tap/sennit" data-event="Homebrew copy" data-done="Copied">Copy</button></div>
         <p class="small">Windows, Linux and macOS builds are on every GitHub release.</p>
-        <p class="links"><a class="btn" href="https://github.com/bostrot/sennit/releases/latest">GitHub releases</a> <a class="btn ghost" href="https://github.com/bostrot/sennit">Source code</a></p>
+        <p class="links"><a class="btn plausible-event-name=GitHub+releases+download" href="https://github.com/bostrot/sennit/releases/latest">GitHub releases</a> <a class="btn ghost" href="https://github.com/bostrot/sennit">Source code</a></p>
       </div>
     </div>
     <p class="center"><a href="https://matrix.to/#/#sennit:matrix.aachen.dev">Say hi in our Matrix room →</a></p>
@@ -201,6 +207,7 @@
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {
     var label = b.textContent;
+    if (b.dataset.event) plausible(b.dataset.event);
     navigator.clipboard.writeText(b.dataset.copy).then(function () {
       b.textContent = b.dataset.done;
       setTimeout(function () { b.textContent = label; }, 1500);
