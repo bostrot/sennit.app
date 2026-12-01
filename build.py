@@ -421,7 +421,7 @@ THANKS = {
         'steps': [
             ('Open Sennit', 'The version from the GitHub releases page or Homebrew.'),
             ('Go to Settings → Sennit Pro', 'Paste the key from the email into the licence key field.'),
-            ('Press Activate', 'One key covers every device you use yourself, and it never expires.'),
+            ('Press Activate', 'One key works on up to five of your devices at a time, and it never expires.'),
         ],
         'store': 'Sennit from Google Play or the App Store sells Pro in the store instead; the key is for the downloaded builds.',
         'help': 'No email after ten minutes, or a question? Write to',
@@ -439,7 +439,7 @@ THANKS = {
         'steps': [
             ('Sennit öffnen', 'Die Version von der GitHub-Release-Seite oder aus Homebrew.'),
             ('Einstellungen → Sennit Pro', 'Füge den Schlüssel aus der E-Mail in das Feld für den Lizenzschlüssel ein.'),
-            ('Auf Aktivieren tippen', 'Ein Schlüssel gilt für alle Geräte, die du selbst nutzt, und läuft nie ab.'),
+            ('Auf Aktivieren tippen', 'Ein Schlüssel gilt auf bis zu fünf deiner Geräte gleichzeitig und läuft nie ab.'),
         ],
         'store': 'Sennit aus Google Play oder dem App Store verkauft Pro direkt im Store; der Schlüssel ist für die heruntergeladenen Builds.',
         'help': 'Nach zehn Minuten keine E-Mail, oder eine Frage? Schreib an',
