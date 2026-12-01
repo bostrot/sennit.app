@@ -3,9 +3,10 @@
 
     python3 build.py
 
-Writes index.html (English), de/index.html (German), the redirect pages and
-sitemap.xml. Edit the strings below, run it, commit the output: GitHub Pages
-serves the repository as it is, there is no build step on the server.
+Writes index.html (English), de/index.html (German), the Sennit Pro thank-you
+pages, the redirect pages and sitemap.xml. Edit the strings below, run it,
+commit the output: GitHub Pages serves the repository as it is, there is no
+build step on the server.
 """
 
 import datetime
@@ -405,6 +406,108 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {{
 '''
 
 
+# The page Stripe sends a Sennit Pro buyer to after paying (the Payment Link's
+# after-completion redirect). The key goes out by email only, never in the
+# URL, so this page is the same for everyone.
+LICENSE_EMAIL = 'license@bostrot.com'
+
+THANKS = {
+    'en': {
+        'path': '/thanks/',
+        'title': 'Thank you for buying Sennit Pro',
+        'lead': 'Your licence key is on its way by email, usually within a minute.',
+        'mail': 'It comes from eric@bostrot.com to the address you paid with. Nothing there? Check your spam folder.',
+        'steps_title': 'How to activate',
+        'steps': [
+            ('Open Sennit', 'The version from the GitHub releases page or Homebrew.'),
+            ('Go to Settings → Sennit Pro', 'Paste the key from the email into the licence key field.'),
+            ('Press Activate', 'One key covers every device you use yourself, and it never expires.'),
+        ],
+        'store': 'Sennit from Google Play or the App Store sells Pro in the store instead; the key is for the downloaded builds.',
+        'help': 'No email after ten minutes, or a question? Write to',
+        'help_tail': 'with the address you paid with.',
+        'back': 'Back to Sennit',
+        'download': 'Download Sennit',
+        'lang_other': ('de', '/de/thanks/', 'Deutsch'),
+    },
+    'de': {
+        'path': '/de/thanks/',
+        'title': 'Danke für deinen Kauf von Sennit Pro',
+        'lead': 'Dein Lizenzschlüssel ist per E-Mail unterwegs, meist innerhalb einer Minute.',
+        'mail': 'Er kommt von eric@bostrot.com an die Adresse, mit der du bezahlt hast. Nichts da? Schau in den Spam-Ordner.',
+        'steps_title': 'So aktivierst du ihn',
+        'steps': [
+            ('Sennit öffnen', 'Die Version von der GitHub-Release-Seite oder aus Homebrew.'),
+            ('Einstellungen → Sennit Pro', 'Füge den Schlüssel aus der E-Mail in das Feld für den Lizenzschlüssel ein.'),
+            ('Auf Aktivieren tippen', 'Ein Schlüssel gilt für alle Geräte, die du selbst nutzt, und läuft nie ab.'),
+        ],
+        'store': 'Sennit aus Google Play oder dem App Store verkauft Pro direkt im Store; der Schlüssel ist für die heruntergeladenen Builds.',
+        'help': 'Nach zehn Minuten keine E-Mail, oder eine Frage? Schreib an',
+        'help_tail': 'mit der Adresse, mit der du bezahlt hast.',
+        'back': 'Zurück zu Sennit',
+        'download': 'Sennit herunterladen',
+        'lang_other': ('en', '/thanks/', 'English'),
+    },
+}
+
+
+def thanks_page(lang):
+    t = THANKS[lang]
+    home = STRINGS[lang]['path']
+    other_lang, other_path, other_name = t['lang_other']
+    steps = '\n'.join(
+        f'        <li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in t['steps'])
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t['title'])} – Sennit</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="{SITE}/thanks/">
+<link rel="alternate" hreflang="de" href="{SITE}/de/thanks/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+{ANALYTICS}
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="{home}"><img src="/assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li><a class="lang" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{other_lang.upper()}</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap narrow" style="padding-block:64px 24px">
+  <h1>{e(t['title'])}</h1>
+  <p class="lead">{e(t['lead'])}</p>
+  <p class="muted">{e(t['mail'])}</p>
+  <h2>{e(t['steps_title'])}</h2>
+  <ol class="steps">
+{steps}
+  </ol>
+  <p class="small">{e(t['store'])}</p>
+  <p class="small">{e(t['help'])} <a href="mailto:{LICENSE_EMAIL}">{LICENSE_EMAIL}</a> {e(t['help_tail'])}</p>
+  <p class="links"><a class="btn" href="{home}">{e(t['back'])}</a> <a class="btn ghost" href="{RELEASES}">{e(t['download'])}</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="{PRIVACY}">{e(STRINGS[lang]['privacy'])}</a></li>
+      <li><a href="{IMPRINT}">{e(STRINGS[lang]['imprint'])}</a></li>
+      <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
 def redirect(target, title):
     return f'''<!doctype html>
 <html lang="en">
@@ -438,6 +541,8 @@ def write(path, text):
 def main():
     write('index.html', page('en'))
     write('de/index.html', page('de'))
+    write('thanks/index.html', thanks_page('en'))
+    write('de/thanks/index.html', thanks_page('de'))
     for name, (target, title) in REDIRECTS.items():
         write(f'{name}/index.html', redirect(target, title))
     today = datetime.date.today().isoformat()
