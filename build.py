@@ -26,6 +26,20 @@ MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
 MASTODON = 'https://mastodon.social/@sennit'
 BLUESKY = 'https://bsky.app/profile/sennit.app'
 
+# Plausible on analytics.bostrot.com, site "website.sennit.app": the website's
+# own site, apart from the app's "sennit.app". Cookieless; the script sets
+# its domain and the outbound-link and file-download tracking. Clicks on
+# links with a plausible-event-name class count as goals.
+ANALYTICS = '''<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>'''
+
+
+def goal(name):
+    return 'plausible-event-name=' + name.replace(' ', '+')
+
 NETWORKS = [
     ('WhatsApp', '#25D366'), ('Signal', '#3A76F0'), ('Telegram', '#2AABEE'),
     ('Instagram', '#E1306C'), ('Messenger', '#0084FF'), ('LinkedIn', '#0A66C2'),
@@ -82,7 +96,8 @@ STRINGS = {
             'Sennit is the client. Messages live on the Matrix homeserver you choose: your own, or our optional community server.',
             'End-to-end encrypted with device verification, cross-signing and key backup.',
             'Voice transcription, semantic search and AI can run entirely on your device.',
-            'No analytics unless you opt in. No ads, no tracking, and this website sets no cookies.',
+            'No analytics in the app unless you opt in. No ads, no tracking.',
+            'This website counts visits with Plausible, hosted by us in the EU: no cookies, no personal data.',
             'Open source under AGPL-3.0. Read it, build it, host it.',
         ],
         'how_title': 'How it works',
@@ -144,7 +159,8 @@ STRINGS = {
             'Sennit ist der Client. Nachrichten liegen auf dem Matrix-Homeserver deiner Wahl: deinem eigenen oder unserem optionalen Community-Server.',
             'Ende-zu-Ende-verschlüsselt, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup.',
             'Sprach-Transkription, semantische Suche und KI können komplett auf deinem Gerät laufen.',
-            'Keine Statistik ohne deine Zustimmung. Keine Werbung, kein Tracking, und diese Website setzt keine Cookies.',
+            'Keine Statistik in der App ohne deine Zustimmung. Keine Werbung, kein Tracking.',
+            'Diese Website zählt Besuche mit Plausible, von uns in der EU gehostet: keine Cookies, keine personenbezogenen Daten.',
             'Open Source unter AGPL-3.0. Lesen, bauen, selbst hosten.',
         ],
         'how_title': 'So funktioniert’s',
@@ -186,8 +202,8 @@ def icon(name):
 
 def badges(s, prefix):
     return f'''<div class="badges">
-        <a href="{APP_STORE}"><img src="{prefix}assets/badge-app-store.svg" width="144" height="48" alt="{e(s['badge_apple'])}"></a>
-        <a href="{PLAY}"><img src="{prefix}assets/badge-google-play.webp" width="161" height="48" alt="{e(s['badge_play'])}"></a>
+        <a class="{goal('App Store click')}" href="{APP_STORE}"><img src="{prefix}assets/badge-app-store.svg" width="144" height="48" alt="{e(s['badge_apple'])}"></a>
+        <a class="{goal('Play click')}" href="{PLAY}"><img src="{prefix}assets/badge-google-play.webp" width="161" height="48" alt="{e(s['badge_play'])}"></a>
       </div>'''
 
 
@@ -238,6 +254,7 @@ def page(lang):
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="stylesheet" href="{p}style.css">
 <link rel="me" href="{MASTODON}">
+{ANALYTICS}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sennit","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, macOS, Windows, Linux","url":"{SITE}/","image":"{SITE}/assets/icon-512.png","offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"{GITHUB}"}}</script>
 </head>
 <body>
@@ -347,9 +364,9 @@ def page(lang):
       <div class="card">
         <h3>{e(s['desktop'])}</h3>
         <p class="small">{e(s['mac'])}</p>
-        <div class="cmd"><code>brew install --cask bostrot/tap/sennit</code><button type="button" data-copy="brew install --cask bostrot/tap/sennit" data-done="{e(s['copied'])}">{e(s['copy'])}</button></div>
+        <div class="cmd"><code>brew install --cask bostrot/tap/sennit</code><button type="button" data-copy="brew install --cask bostrot/tap/sennit" data-event="Homebrew copy" data-done="{e(s['copied'])}">{e(s['copy'])}</button></div>
         <p class="small">{e(s['other_desktop'])}</p>
-        <p class="links"><a class="btn" href="{RELEASES}">{e(s['releases'])}</a> <a class="btn ghost" href="{GITHUB}">{e(s['source'])}</a></p>
+        <p class="links"><a class="btn {goal('GitHub releases download')}" href="{RELEASES}">{e(s['releases'])}</a> <a class="btn ghost" href="{GITHUB}">{e(s['source'])}</a></p>
       </div>
     </div>
     <p class="center"><a href="{MATRIX_ROOM}">{e(s['room'])} →</a></p>
@@ -375,6 +392,7 @@ def page(lang):
 document.querySelectorAll('[data-copy]').forEach(function (b) {{
   b.addEventListener('click', function () {{
     var label = b.textContent;
+    if (b.dataset.event) plausible(b.dataset.event);
     navigator.clipboard.writeText(b.dataset.copy).then(function () {{
       b.textContent = b.dataset.done;
       setTimeout(function () {{ b.textContent = label; }}, 1500);
