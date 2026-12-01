@@ -24,6 +24,7 @@ TERMS = LEGAL + 'terms.html'
 IMPRINT = 'https://erictrenkel.com/imprint.html'
 MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
 MASTODON = 'https://mastodon.social/@sennit'
+BLUESKY = 'https://bsky.app/profile/sennit.app'
 
 NETWORKS = [
     ('WhatsApp', '#25D366'), ('Signal', '#3A76F0'), ('Telegram', '#2AABEE'),
@@ -364,6 +365,7 @@ def page(lang):
       <li><a href="{IMPRINT}">{e(s['imprint'])}</a></li>
       <li><a href="{GITHUB}">GitHub</a></li>
       <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
+      <li><a href="{BLUESKY}">Bluesky</a></li>
       <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
     </ul>
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
