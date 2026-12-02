@@ -8,6 +8,6 @@ No build step on the server and no cookies; visits are counted with the
 self-hosted Plausible at analytics.bostrot.com (site "website.sennit.app",
 separate from the app's "sennit.app").
 
-The privacy policy, AI terms and support page stay at
+The privacy policy, terms and support page stay at
 <https://erictrenkel.com/apps/sennit/> (the stores and the app link there);
 `/privacy/`, `/terms/`, `/support/` and `/imprint/` here redirect to them.
