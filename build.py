@@ -46,7 +46,7 @@ NETWORKS = [
     ('Instagram', '#E1306C'), ('Messenger', '#0084FF'), ('LinkedIn', '#0A66C2'),
     ('Discord', '#5865F2'), ('Slack', '#611F69'), ('Google Messages', '#1B72E8'),
     ('Google Chat', '#1A73E8'), ('Bluesky', '#0085FF'), ('Mattermost', '#1C58D9'),
-    ('Kleinanzeigen', '#1D4B00'), ('SMS', '#B0742A'), ('Matrix', '#0DBD8B'),
+    ('SMS', '#B0742A'), ('Matrix', '#0DBD8B'),
 ]
 
 # Feature icons: 24x24 strokes, drawn here so the page loads no icon font.
@@ -80,7 +80,7 @@ STRINGS = {
         'networks_note': 'Each network connects through a bridge on your Matrix homeserver. Scan a QR code in the app and you are in.',
         'features_title': 'Everything in one place, nothing in anyone else’s',
         'features': [
-            ('inbox', 'One inbox via Matrix bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn, Kleinanzeigen and more, sorted into one list, with a rail to filter by network.'),
+            ('inbox', 'One inbox via Matrix bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn and more, sorted into one list, with a rail to filter by network.'),
             ('merge', 'Merged contacts', 'The same person on three networks becomes one chat. Every bubble keeps its badge, so you know where a reply goes.'),
             ('ai', 'AI replies and drafts', 'Reply suggestions and drafts that sound like you, from a model on your device or your own OpenAI-compatible endpoint.'),
             ('lock', 'Private by design', 'No ads, no tracking. No account with us required: bring your own Matrix server and local AI. Our community server and Sennit AI are optional.'),
@@ -143,7 +143,7 @@ STRINGS = {
         'networks_note': 'Jedes Netzwerk verbindet sich über eine Bridge auf deinem Matrix-Homeserver. QR-Code in der App scannen, fertig.',
         'features_title': 'Alles an einem Ort, nichts bei anderen',
         'features': [
-            ('inbox', 'Ein Posteingang über Matrix-Bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn, Kleinanzeigen und mehr in einer Liste, mit einer Leiste zum Filtern nach Netzwerk.'),
+            ('inbox', 'Ein Posteingang über Matrix-Bridges', 'WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einer Liste, mit einer Leiste zum Filtern nach Netzwerk.'),
             ('merge', 'Zusammengeführte Kontakte', 'Dieselbe Person in drei Netzwerken wird ein Chat. Jede Nachricht behält ihr Abzeichen, damit du weißt, wohin deine Antwort geht.'),
             ('ai', 'KI-Antworten und Entwürfe', 'Antwortvorschläge und Entwürfe, die nach dir klingen, von einem Modell auf deinem Gerät oder deinem eigenen OpenAI-kompatiblen Endpunkt.'),
             ('lock', 'Privat von Grund auf', 'Keine Werbung, kein Tracking. Kein Konto bei uns nötig: Bring deinen eigenen Matrix-Server und lokale KI mit. Unser Community-Server und Sennit AI sind optional.'),
