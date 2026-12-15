@@ -679,7 +679,7 @@ def press_page():
     <h1>Press kit</h1>
     <p class="lead">Everything you need to write about Sennit: descriptions, facts, screenshots, the video and logos. Use them freely in coverage of Sennit.</p>
     <p class="links"><a class="btn {goal('Press kit download')}" href="{PRESS_ZIP}" download>Download everything (ZIP, {file_size('press/' + PRESS_ZIP)})</a> <a class="btn ghost" href="#contact">Contact</a></p>
-    <p class="small">Writing about Sennit? Ask for a free Sennit Pro code to try every feature.</p>
+    <p class="small">Writing about Sennit? Ask for free access to Sennit AI, which includes every Pro feature, so you can try everything.</p>
   </section>
 
   <section id="about" class="wrap narrow" aria-labelledby="about-title">
@@ -779,7 +779,7 @@ def press_page():
 
   <section id="contact" class="wrap narrow center" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
-    <p>Questions, interviews or a Sennit Pro code for your review: message Eric Trenkel on Matrix.</p>
+    <p>Questions, interviews or free Sennit AI access for your review: message Eric Trenkel on Matrix.</p>
     <p class="contact"><a href="{MATRIX_CONTACT_URL}">{MATRIX_CONTACT}</a></p>
     <p class="small">Or say hi in the community room: <a href="{MATRIX_ROOM}">#sennit:matrix.aachen.dev</a></p>
   </section>
