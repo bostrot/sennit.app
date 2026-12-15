@@ -70,7 +70,6 @@ STRINGS = {
         'nav_features': 'Features', 'nav_privacy': 'Privacy', 'nav_download': 'Download',
         'tagline': 'Every conversation, one thread.',
         'hero': 'One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, end-to-end encrypted, open source.',
-        'beta': 'Android is in public beta.',
         'desktop_link': 'Desktop downloads',
         'shot_alt': 'Sennit inbox with chats from WhatsApp, Signal and Telegram',
         'video_title': 'See it in 58 seconds',
@@ -134,7 +133,6 @@ STRINGS = {
         'nav_features': 'Funktionen', 'nav_privacy': 'Datenschutz', 'nav_download': 'Download',
         'tagline': 'Jedes Gespräch, ein Faden.',
         'hero': 'Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Ende-zu-Ende-verschlüsselt, Open Source.',
-        'beta': 'Android ist in der öffentlichen Beta.',
         'desktop_link': 'Für den Desktop',
         'shot_alt': 'Sennit-Posteingang mit Chats aus WhatsApp, Signal und Telegram',
         'video_title': 'In 58 Sekunden erklärt',
@@ -280,7 +278,7 @@ def page(lang):
       <h1>{e(s['tagline'])}</h1>
       <p class="lead">{e(s['hero'])}</p>
       {badges(s, p)}
-      <p class="small">{e(s['beta'])} <a href="#download">{e(s['desktop_link'])} →</a></p>
+      <p class="small"><a href="#download">{e(s['desktop_link'])} →</a></p>
     </div>
     <div class="hero-shot">
       <picture>
@@ -362,7 +360,6 @@ def page(lang):
       <div class="card">
         <h3>{e(s['phones'])}</h3>
         {badges(s, p)}
-        <p class="small">{e(s['beta'])}</p>
       </div>
       <div class="card">
         <h3>{e(s['desktop'])}</h3>
@@ -726,7 +723,7 @@ def press_page():
         <h3>Phones and tablets</h3>
         <ul class="plain">
           <li><a href="{APP_STORE}">iPhone and iPad on the App Store</a></li>
-          <li><a href="{PLAY}">Android on Google Play</a> (public beta)</li>
+          <li><a href="{PLAY}">Android on Google Play</a></li>
         </ul>
         {badges(s, '../')}
       </div>
@@ -817,7 +814,7 @@ def press_text():
     lines += [f'- {a} {b}' for a, b in t['privacy']]
     lines += ['', 'Facts', '']
     lines += [f'- {a}: {b}' for a, b in t['facts']]
-    lines += ['', 'Platforms', '', '- iPhone and iPad: ' + APP_STORE, '- Android (public beta): ' + PLAY,
+    lines += ['', 'Platforms', '', '- iPhone and iPad: ' + APP_STORE, '- Android: ' + PLAY,
               '- macOS: brew install --cask bostrot/tap/sennit', '- Windows, Linux, macOS: ' + RELEASES, '']
     return '\n'.join(lines)
 
