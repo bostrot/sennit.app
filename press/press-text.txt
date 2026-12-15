@@ -55,6 +55,6 @@ Facts
 Platforms
 
 - iPhone and iPad: https://apps.apple.com/app/sennit-messenger/id6804951341
-- Android (public beta): https://play.google.com/store/apps/details?id=com.bostrot.weft
+- Android: https://play.google.com/store/apps/details?id=com.bostrot.weft
 - macOS: brew install --cask bostrot/tap/sennit
 - Windows, Linux, macOS: https://github.com/bostrot/sennit/releases/latest
