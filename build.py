@@ -122,6 +122,7 @@ STRINGS = {
         'copied': 'Copied',
         'privacy': 'Privacy policy', 'terms': 'Terms', 'imprint': 'Imprint', 'support': 'Support',
         'license': 'Open source under AGPL-3.0',
+        'press': 'Press kit',
         'lang_other': ('de', '/de/', 'Deutsch'),
         'badge_apple': 'Download on the App Store', 'badge_play': 'Get it on Google Play',
     },
@@ -185,6 +186,7 @@ STRINGS = {
         'copied': 'Kopiert',
         'privacy': 'Datenschutz', 'terms': 'Nutzungsbedingungen', 'imprint': 'Impressum', 'support': 'Support',
         'license': 'Open Source unter AGPL-3.0',
+        'press': 'Presse',
         'lang_other': ('en', '/', 'English'),
         'badge_apple': 'Laden im App Store', 'badge_play': 'Jetzt bei Google Play',
     },
@@ -384,6 +386,7 @@ def page(lang):
       <li><a href="{GITHUB}">GitHub</a></li>
       <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
       <li><a href="{BLUESKY}">Bluesky</a></li>
+      <li><a href="/press/">{e(s['press'])}</a></li>
       <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
     </ul>
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
@@ -531,6 +534,324 @@ REDIRECTS = {
 }
 
 
+# The press kit at /press/: texts, screenshots, the video, logos and one zip
+# with all of it. English only; German outlets get the German short text in
+# the same page. The files live in press/assets/ and press/sennit-press-kit.zip
+# (see README.md for how the zip is made).
+MATRIX_CONTACT = '@bostrot:matrix.aachen.dev'
+MATRIX_CONTACT_URL = 'https://matrix.to/#/' + MATRIX_CONTACT
+PRESS_ZIP = 'sennit-press-kit.zip'
+
+PRESS = {
+    'title': 'Sennit press kit',
+    'description': 'Descriptions, screenshots, the video, logos and facts about Sennit, the open-source messenger that brings your chat networks into one inbox.',
+    'short': 'Sennit is an open-source messenger for Android, iOS and desktop that brings WhatsApp, Signal, Telegram, Instagram and more into one inbox through Matrix bridges. The same person across networks becomes one conversation. End-to-end encrypted on Matrix, self-hostable, no ads or tracking. Messaging is free; Sennit Pro adds private AI features.',
+    'long': 'Sennit is an open-source messenger that brings WhatsApp, Signal, Telegram, Instagram, LinkedIn, Discord, Google Messages, SMS and more into a single inbox. It is a Matrix client built around bridges: each network connects through a bridge on a Matrix homeserver, either one the user runs or Sennit’s optional community server, and signing in to a network takes a QR code scan in the app. When the same person writes on several networks, Sennit merges them into one conversation, and every message keeps a badge that shows where it came from and where a reply goes. Sennit runs on Android, iPhone and iPad, macOS, Windows and Linux, and Sennit Web opens the same chats in any browser. Messaging, calls, merged chats, search and backups are free. Sennit Pro, a one-time purchase with no subscription, adds AI reply suggestions, auto-replies, dates and to-dos picked up from chats, reply reminders, semantic search, voice transcription, an MCP server and smart-home integrations. The AI runs on a model the user brings, on their own server or on the device, or on Sennit AI, an optional service hosted in the EU. Sennit is open source under the AGPL-3.0 and made by independent developer Eric Trenkel.',
+    'short_de': 'Sennit ist ein Open-Source-Messenger für Android, iOS und Desktop, der WhatsApp, Signal, Telegram, Instagram und mehr über Matrix-Bridges in einem Posteingang vereint. Dieselbe Person in mehreren Netzwerken wird ein Gespräch. Ende-zu-Ende-verschlüsselt über Matrix, selbst hostbar, ohne Werbung und Tracking. Schreiben ist kostenlos; Sennit Pro bringt private KI-Funktionen.',
+    'free': [
+        ('One inbox', 'WhatsApp, Signal, Telegram, Instagram, Messenger, LinkedIn, Discord, Slack, Google Messages, Google Chat, Bluesky, Mattermost, SMS and Matrix in one list, with a rail to filter by network.'),
+        ('Merged contacts', 'The same person on several networks becomes one chat. Each message shows its network, and replies go where the last message came from or where you choose.'),
+        ('Encryption', 'End-to-end encryption through Matrix, with device verification, cross-signing and key backup.'),
+        ('Everyday messaging', 'Calls, voice messages, polls, reactions with any emoji, location sharing, scheduled messages, reminders, broadcast lists and disappearing messages.'),
+        ('Notifications without Google', 'A built-in connection service or UnifiedPush, besides the regular push on the store builds.'),
+        ('Every screen', 'Android, iPhone, iPad, macOS, Windows and Linux, widgets and watch companions, and Sennit Web: your chats in any browser, served from your phone.'),
+    ],
+    'pro': [
+        ('Smart replies', 'Reply suggestions right on the notification, quick messages and auto-reply rules that only run during the hours you set.'),
+        ('Dates and to-dos', 'Sennit spots a date in a chat and puts it in your calendar with one tap; requests land on a to-do list and tick off when you answer.'),
+        ('Reply reminders', 'A reminder when you read a message and forgot to answer, with a short note on why it matters.'),
+        ('Personal memory', 'What matters about people, kept only on your device and used by every AI feature.'),
+        ('Search and transcription', 'Semantic search across all networks and transcription of voice messages, on the device or on your own server.'),
+        ('Integrations', 'An MCP server for your own agents, Home Assistant, paperless-ngx and shared calendars.'),
+    ],
+    'privacy': [
+        ('Chats on Matrix are end-to-end encrypted.', 'Between Matrix users, only the devices in the conversation can read messages, not the server.'),
+        ('Bridged chats are decrypted on the bridge.', 'To reach WhatsApp, Signal, Telegram and the others, a bridge on the Matrix server signs in to your account on that network. The network’s own encryption ends at the bridge, because the bridge has to decrypt each message to pass it on to your devices. On our community server that bridge is ours: we respect your privacy and don’t read your messages.'),
+        ('You can host it all yourself.', 'If you would rather not trust anyone with your bridged chats, run the homeserver and the bridges yourself. Sennit’s repository includes a Docker Compose stack that sets up the server, every bridge, calls and push in one go.'),
+        ('AI stays where you put it.', 'The AI features run on your device or on a server you choose. Sennit AI, the optional hosted service, runs an open model at an AI inference provider in the EU, behind our own gateway, and does not store prompts or replies.'),
+        ('Push carries no content.', 'Notifications on the store builds contain no message text and no sender; the phone fetches and decrypts the message itself. The release builds and the connection service work without Google.'),
+        ('No ads, no tracking.', 'No analytics in the app unless you opt in.'),
+    ],
+    'facts': [
+        ('Developer', 'Eric Trenkel, independent developer'),
+        ('Category', 'Messaging, Matrix client'),
+        ('Price', 'Free; Sennit Pro is a one-time purchase, no subscription'),
+        ('Licence', 'AGPL-3.0'),
+        ('Languages', 'English, German, Chinese, Hindi, Spanish, Arabic, French, Portuguese'),
+    ],
+}
+
+PRESS_SHOTS = [
+    # (file stem, kind, caption)
+    ('sennit-desktop-light', 'wide', 'Desktop: the inbox next to a chat merged across WhatsApp, Signal and Telegram'),
+    ('sennit-desktop-dark', 'wide', 'Desktop, dark theme'),
+    ('sennit-phone-inbox-light', 'phone', 'Phone: one inbox for every network'),
+    ('sennit-phone-merged-chat-light', 'phone', 'A merged chat: each message shows its network'),
+    ('sennit-phone-inbox-dark', 'phone', 'Inbox, dark theme'),
+    ('sennit-phone-merged-chat-dark', 'phone', 'Merged chat, dark theme'),
+    ('sennit-phone-media-dark', 'phone', 'Photos and video in a chat'),
+    ('sennit-tablet-inbox-light', 'tablet', 'iPad: inbox and chat side by side'),
+]
+
+PRESS_LOGOS = [
+    ('sennit-icon-1024.png', 'logo-icon', 'App icon, 1024 px'),
+    ('sennit-mark-transparent-1024.png', 'logo-mark', 'Mark on transparent, 1024 px'),
+    ('sennit-icon-dark-512.png', 'logo-dark', 'Dark icon, 512 px'),
+    ('sennit-icon-mono-512.png', 'logo-mono', 'Monochrome icon, 512 px'),
+]
+
+
+def file_size(path):
+    size = os.path.getsize(os.path.join(HERE, path))
+    if size >= 1024 * 1024:
+        return f'{size / (1024 * 1024):.1f} MB'
+    return f'{max(1, round(size / 1024))} KB'
+
+
+def png_size(path):
+    with open(os.path.join(HERE, path), 'rb') as f:
+        head = f.read(24)
+    return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+
+
+def press_page():
+    s = STRINGS['en']
+    t = PRESS
+    free = '\n'.join(f'        <li class="card"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in t['free'])
+    pro = '\n'.join(f'        <li class="card"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in t['pro'])
+    privacy = '\n'.join(f'          <li><strong>{e(a)}</strong> {e(b)}</li>' for a, b in t['privacy'])
+    facts = '\n'.join(f'        <dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in t['facts'])
+    shots = []
+    for stem, kind, caption in PRESS_SHOTS:
+        png = f'press/assets/screenshots/{stem}.png'
+        w, h = png_size(png)
+        pw, ph = (1400, 900) if kind == 'wide' else ((640, 853) if kind == 'tablet' else (440, round(440 * h / w)))
+        shots.append(f'''      <figure class="shot {kind}">
+        <a href="assets/screenshots/{stem}.png"><img src="assets/preview/{stem}.webp" width="{pw}" height="{ph}" alt="{e(caption)}" loading="lazy"></a>
+        <figcaption>{e(caption)}<br><a href="assets/screenshots/{stem}.png" download>PNG, {w}×{h}, {file_size(png)}</a></figcaption>
+      </figure>''')
+    shots = '\n'.join(shots)
+    logos = '\n'.join(f'''      <figure class="logo">
+        <a href="assets/logo/{name}"><img src="assets/preview/{prev}.webp" width="128" height="128" alt="{e(label)}" loading="lazy"></a>
+        <figcaption>{e(label)}<br><a href="assets/logo/{name}" download>PNG, {file_size('press/assets/logo/' + name)}</a></figcaption>
+      </figure>''' for name, prev, label in PRESS_LOGOS)
+    hv = 'press/assets/video/sennit-pro-horizontal-1080p.mp4'
+    vv = 'press/assets/video/sennit-pro-vertical-1080x1920.mp4'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['description'])}">
+<link rel="canonical" href="{SITE}/press/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="{e(t['title'])}">
+<meta property="og:description" content="{e(t['description'])}">
+<meta property="og:url" content="{SITE}/press/">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+{ANALYTICS}
+</head>
+<body>
+<a class="skip" href="#main">{e(s['skip'])}</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="../assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li class="hide-s"><a href="#about">About</a></li>
+      <li class="hide-s"><a href="#media">Media</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn {goal('Press kit download')}" href="{PRESS_ZIP}" download>Download all</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="press">
+  <section class="wrap narrow press-head">
+    <h1>Press kit</h1>
+    <p class="lead">Everything you need to write about Sennit: descriptions, facts, screenshots, the video and logos. Use them freely in coverage of Sennit.</p>
+    <p class="links"><a class="btn {goal('Press kit download')}" href="{PRESS_ZIP}" download>Download everything (ZIP, {file_size('press/' + PRESS_ZIP)})</a> <a class="btn ghost" href="#contact">Contact</a></p>
+    <p class="small">Writing about Sennit? Ask for free access to Sennit AI, which includes every Pro feature, so you can try everything.</p>
+  </section>
+
+  <section id="about" class="wrap narrow" aria-labelledby="about-title">
+    <h2 id="about-title">About Sennit</h2>
+    <h3>In 50 words</h3>
+    <p class="quote">{e(t['short'])}</p>
+    <h3>In one paragraph</h3>
+    <p class="quote">{e(t['long'])}</p>
+    <h3 lang="de">Auf Deutsch, kurz</h3>
+    <p class="quote" lang="de">{e(t['short_de'])}</p>
+    <dl class="facts">
+{facts}
+        <dt>Website</dt><dd><a href="{SITE}/">sennit.app</a></dd>
+        <dt>Source code</dt><dd><a href="{GITHUB}">github.com/bostrot/sennit</a></dd>
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="feat-title">
+    <h2 id="feat-title">Key features</h2>
+    <h3 class="center">Free</h3>
+    <ul class="grid">
+{free}
+    </ul>
+    <h3 class="center pro-h">Sennit Pro, bought once</h3>
+    <ul class="grid">
+{pro}
+    </ul>
+  </section>
+
+  <section id="privacy" class="privacy" aria-labelledby="priv-title">
+    <div class="wrap narrow">
+      <h2 id="priv-title">The privacy model in plain words</h2>
+      <ul class="checks">
+{privacy}
+      </ul>
+      <p><a href="{PRIVACY}">{e(s['privacy'])} →</a></p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="plat-title">
+    <h2 id="plat-title">Platforms</h2>
+    <div class="dl">
+      <div class="card">
+        <h3>Phones and tablets</h3>
+        <ul class="plain">
+          <li><a href="{APP_STORE}">iPhone and iPad on the App Store</a></li>
+          <li><a href="{PLAY}">Android on Google Play</a> (public beta)</li>
+        </ul>
+        {badges(s, '../')}
+      </div>
+      <div class="card">
+        <h3>Desktop and web</h3>
+        <ul class="plain">
+          <li>macOS (Apple silicon, macOS 14 or later): <code>brew install --cask bostrot/tap/sennit</code></li>
+          <li>Windows (x64), Linux (x64) and macOS: <a href="{RELEASES}">GitHub releases</a></li>
+          <li>Sennit Web: your chats in any browser, served from your phone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap narrow" aria-labelledby="lic-title">
+    <h2 id="lic-title">Open source</h2>
+    <p>Sennit is free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU Affero General Public License v3.0</a>. The code, the server setup and the issue tracker are on GitHub: <a href="{GITHUB}">github.com/bostrot/sennit</a>. The licence covers the code; the name and the icon identify the official builds (<a href="{GITHUB}/blob/main/TRADEMARKS.md">trademarks</a>).</p>
+  </section>
+
+  <section id="media" class="wrap" aria-labelledby="shots-title">
+    <h2 id="shots-title">Screenshots</h2>
+    <p class="center muted">Demo data in the real app. Click a picture for the full-size PNG.</p>
+    <div class="shots">
+{shots}
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="vid-title">
+    <h2 id="vid-title">Video</h2>
+    <p class="center muted">Sennit Pro in under a minute, in English. Demo data, real app; the voice-over is AI-generated. Subtitles are included.</p>
+    <div class="videos">
+      <figure>
+        <div class="frame"><video controls playsinline preload="none" poster="assets/preview/video-horizontal.webp" width="1920" height="1080"><source src="assets/video/sennit-pro-horizontal-1080p.mp4" type="video/mp4"><track kind="subtitles" src="assets/video/sennit-pro-horizontal.en.vtt" srclang="en" label="English">{e(s['video_fallback'])}</video></div>
+        <figcaption>Landscape, 16:9 · <a href="assets/video/sennit-pro-horizontal-1080p.mp4" download>MP4, 1920×1080, {file_size(hv)}</a> · <a href="assets/video/sennit-pro-horizontal.en.srt" download>SRT</a> · <a href="assets/video/sennit-pro-horizontal-poster.png" download>Poster</a></figcaption>
+      </figure>
+      <figure class="tall">
+        <div class="frame"><video controls playsinline preload="none" poster="assets/preview/video-vertical.webp" width="1080" height="1920"><source src="assets/video/sennit-pro-vertical-1080x1920.mp4" type="video/mp4"><track kind="subtitles" src="assets/video/sennit-pro-vertical.en.vtt" srclang="en" label="English">{e(s['video_fallback'])}</video></div>
+        <figcaption>Portrait, 9:16 · <a href="assets/video/sennit-pro-vertical-1080x1920.mp4" download>MP4, 1080×1920, {file_size(vv)}</a> · <a href="assets/video/sennit-pro-vertical.en.srt" download>SRT</a> · <a href="assets/video/sennit-pro-vertical-poster.png" download>Poster</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="logo-title">
+    <h2 id="logo-title">Logos</h2>
+    <p class="center muted">Please don’t change the colours or the shape of the icon.</p>
+    <div class="logos">
+{logos}
+    </div>
+  </section>
+
+  <section id="contact" class="wrap narrow center" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>Questions, interviews or free Sennit AI access for your review: message Eric Trenkel on Matrix.</p>
+    <p class="contact"><a href="{MATRIX_CONTACT_URL}">{MATRIX_CONTACT}</a></p>
+    <p class="small">Or say hi in the community room: <a href="{MATRIX_ROOM}">#sennit:matrix.aachen.dev</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="../assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="/">sennit.app</a></li>
+      <li><a href="{PRIVACY}">{e(s['privacy'])}</a></li>
+      <li><a href="{IMPRINT}">{e(s['imprint'])}</a></li>
+      <li><a href="{GITHUB}">GitHub</a></li>
+      <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
+      <li><a href="{BLUESKY}">Bluesky</a></li>
+    </ul>
+    <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+def press_text():
+    """The plain-text descriptions that go into the zip as press-text.txt."""
+    t = PRESS
+    lines = ['Sennit press kit', '', 'Website: ' + SITE + '/', 'Press kit: ' + SITE + '/press/',
+             'Source code: ' + GITHUB, 'Contact (Matrix): ' + MATRIX_CONTACT, '',
+             'In 50 words', '', t['short'], '', 'In one paragraph', '', t['long'], '',
+             'Auf Deutsch, kurz', '', t['short_de'], '', 'Key features (free)', '']
+    lines += [f'- {a}: {b}' for a, b in t['free']]
+    lines += ['', 'Sennit Pro, bought once', '']
+    lines += [f'- {a}: {b}' for a, b in t['pro']]
+    lines += ['', 'The privacy model in plain words', '']
+    lines += [f'- {a} {b}' for a, b in t['privacy']]
+    lines += ['', 'Facts', '']
+    lines += [f'- {a}: {b}' for a, b in t['facts']]
+    lines += ['', 'Platforms', '', '- iPhone and iPad: ' + APP_STORE, '- Android (public beta): ' + PLAY,
+              '- macOS: brew install --cask bostrot/tap/sennit', '- Windows, Linux, macOS: ' + RELEASES, '']
+    return '\n'.join(lines)
+
+
+def press_zip():
+    """Packs press-text.txt, the screenshots, logos and videos into one zip.
+
+    Entries are sorted and carry a fixed date, so the zip only changes when a
+    file in it does.
+    """
+    import zipfile
+    files = ['press/press-text.txt']
+    for sub in ('screenshots', 'logo', 'video'):
+        folder = os.path.join(HERE, 'press/assets', sub)
+        files += [f'press/assets/{sub}/{n}' for n in sorted(os.listdir(folder))
+                  if not n.startswith('.') and not n.endswith('.vtt')]
+    with zipfile.ZipFile(os.path.join(HERE, 'press', PRESS_ZIP), 'w') as z:
+        for path in files:
+            info = zipfile.ZipInfo('sennit-press-kit/' + path.split('/', 2)[-1].replace('assets/', ''),
+                                   date_time=(2026, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            text = path.endswith(('.txt', '.srt'))
+            info.compress_type = zipfile.ZIP_DEFLATED if text else zipfile.ZIP_STORED
+            with open(os.path.join(HERE, path), 'rb') as f:
+                z.writestr(info, f.read())
+
+
+def srt_to_vtt(src, dst):
+    with open(os.path.join(HERE, src), encoding='utf-8') as f:
+        body = f.read().replace('\r\n', '\n')
+    body = '\n'.join(l.replace(',', '.') if '-->' in l else l for l in body.split('\n'))
+    write(dst, 'WEBVTT\n\n' + body.strip() + '\n')
+
+
 def write(path, text):
     full = os.path.join(HERE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -543,6 +864,12 @@ def main():
     write('de/index.html', page('de'))
     write('thanks/index.html', thanks_page('en'))
     write('de/thanks/index.html', thanks_page('de'))
+    write('press/press-text.txt', press_text())
+    press_zip()
+    write('press/index.html', press_page())
+    for name in ('horizontal', 'vertical'):
+        srt_to_vtt(f'press/assets/video/sennit-pro-{name}.en.srt',
+                   f'press/assets/video/sennit-pro-{name}.en.vtt')
     for name, (target, title) in REDIRECTS.items():
         write(f'{name}/index.html', redirect(target, title))
     today = datetime.date.today().isoformat()
@@ -551,6 +878,7 @@ def main():
         f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/>'
         f'<xhtml:link rel="alternate" hreflang="de" href="{SITE}/de/"/></url>'
         for l in STRINGS)
+    urls += f'\n  <url><loc>{SITE}/press/</loc><lastmod>{today}</lastmod></url>'
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '\n</urlset>\n')

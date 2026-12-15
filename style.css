@@ -181,6 +181,40 @@ section > h2 { text-align: center; margin-bottom: .8em; }
 .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0; }
 .foot a { color: var(--muted); }
 
+/* Press kit */
+.press-head { padding-top: 56px; }
+.nav a.btn:not(.brand) { color: var(--accent-fg); background: var(--accent); padding: 7px 12px; }
+.nav a.btn:not(.brand):hover { background: var(--accent2); }
+.press h3 { margin-top: 1.4em; }
+.press .grid { margin-top: 16px; }
+.press .pro-h { margin-top: 2em; }
+.quote { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 28px 0 0; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.privacy .checks strong { color: var(--fg); }
+.plain { list-style: none; display: grid; gap: 8px; margin-bottom: 8px; }
+.plain code { font: .85rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bg2); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.shots { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); align-items: start; }
+.shot { margin: 0; }
+.shot.wide { grid-column: 1 / -1; max-width: 1000px; justify-self: center; }
+.shot.tablet { grid-column: span 2; }
+@media (max-width: 480px) { .shot.tablet { grid-column: 1 / -1; } }
+.shot img { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); margin-inline: auto; }
+.shot.phone img { border-radius: 22px; border: 5px solid #0d0b16; }
+figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; text-align: center; }
+.videos { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .videos { grid-template-columns: 2.2fr 1fr; } }
+.videos figure { margin: 0; }
+.videos .tall .frame { aspect-ratio: 9 / 16; max-width: 360px; }
+.logos { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.logo { margin: 0; text-align: center; }
+.logo img { margin: 0 auto; border-radius: 22px; background: repeating-conic-gradient(var(--bg2) 0 25%, var(--card) 0 50%) 0 0 / 16px 16px; border: 1px solid var(--line); }
+.contact { font-size: 1.3rem; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .shot.phone img { border-color: #35304f; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .badges a { transition: none; }
