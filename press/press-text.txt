@@ -1,0 +1,60 @@
+Sennit press kit
+
+Website: https://sennit.app/
+Press kit: https://sennit.app/press/
+Source code: https://github.com/bostrot/sennit
+Contact (Matrix): @bostrot:matrix.aachen.dev
+
+In 50 words
+
+Sennit is an open-source messenger for Android, iOS and desktop that brings WhatsApp, Signal, Telegram, Instagram and more into one inbox through Matrix bridges. The same person across networks becomes one conversation. End-to-end encrypted on Matrix, self-hostable, no ads or tracking. Messaging is free; Sennit Pro adds private AI features.
+
+In one paragraph
+
+Sennit is an open-source messenger that brings WhatsApp, Signal, Telegram, Instagram, LinkedIn, Discord, Google Messages, SMS and more into a single inbox. It is a Matrix client built around bridges: each network connects through a bridge on a Matrix homeserver, either one the user runs or Sennit’s optional community server, and signing in to a network takes a QR code scan in the app. When the same person writes on several networks, Sennit merges them into one conversation, and every message keeps a badge that shows where it came from and where a reply goes. Sennit runs on Android, iPhone and iPad, macOS, Windows and Linux, and Sennit Web opens the same chats in any browser. Messaging, calls, merged chats, search and backups are free. Sennit Pro, a one-time purchase with no subscription, adds AI reply suggestions, auto-replies, dates and to-dos picked up from chats, reply reminders, semantic search, voice transcription, an MCP server and smart-home integrations. The AI runs on a model the user brings, on their own server or on the device, or on Sennit AI, an optional service hosted in the EU. Sennit is open source under the AGPL-3.0 and made by independent developer Eric Trenkel.
+
+Auf Deutsch, kurz
+
+Sennit ist ein Open-Source-Messenger für Android, iOS und Desktop, der WhatsApp, Signal, Telegram, Instagram und mehr über Matrix-Bridges in einem Posteingang vereint. Dieselbe Person in mehreren Netzwerken wird ein Gespräch. Ende-zu-Ende-verschlüsselt über Matrix, selbst hostbar, ohne Werbung und Tracking. Schreiben ist kostenlos; Sennit Pro bringt private KI-Funktionen.
+
+Key features (free)
+
+- One inbox: WhatsApp, Signal, Telegram, Instagram, Messenger, LinkedIn, Discord, Slack, Google Messages, Google Chat, Bluesky, Mattermost, SMS and Matrix in one list, with a rail to filter by network.
+- Merged contacts: The same person on several networks becomes one chat. Each message shows its network, and replies go where the last message came from or where you choose.
+- Encryption: End-to-end encryption through Matrix, with device verification, cross-signing and key backup.
+- Everyday messaging: Calls, voice messages, polls, reactions with any emoji, location sharing, scheduled messages, reminders, broadcast lists and disappearing messages.
+- Notifications without Google: A built-in connection service or UnifiedPush, besides the regular push on the store builds.
+- Every screen: Android, iPhone, iPad, macOS, Windows and Linux, widgets and watch companions, and Sennit Web: your chats in any browser, served from your phone.
+
+Sennit Pro, bought once
+
+- Smart replies: Reply suggestions right on the notification, quick messages and auto-reply rules that only run during the hours you set.
+- Dates and to-dos: Sennit spots a date in a chat and puts it in your calendar with one tap; requests land on a to-do list and tick off when you answer.
+- Reply reminders: A reminder when you read a message and forgot to answer, with a short note on why it matters.
+- Personal memory: What matters about people, kept only on your device and used by every AI feature.
+- Search and transcription: Semantic search across all networks and transcription of voice messages, on the device or on your own server.
+- Integrations: An MCP server for your own agents, Home Assistant, paperless-ngx and shared calendars.
+
+The privacy model in plain words
+
+- Chats on Matrix are end-to-end encrypted. Between Matrix users, only the devices in the conversation can read messages, not the server.
+- Bridged chats are decrypted on the bridge. To reach WhatsApp, Signal, Telegram and the others, a bridge on the Matrix server signs in to your account on that network. The network’s own encryption ends at the bridge, because the bridge has to decrypt each message to pass it on to your devices. On our community server that bridge is ours: we respect your privacy and don’t read your messages.
+- You can host it all yourself. If you would rather not trust anyone with your bridged chats, run the homeserver and the bridges yourself. Sennit’s repository includes a Docker Compose stack that sets up the server, every bridge, calls and push in one go.
+- AI stays where you put it. The AI features run on your device or on a server you choose. Sennit AI, the optional hosted service, runs an open model at an AI inference provider in the EU, behind our own gateway, and does not store prompts or replies.
+- Push carries no content. Notifications on the store builds contain no message text and no sender; the phone fetches and decrypts the message itself. The release builds and the connection service work without Google.
+- No ads, no tracking. No analytics in the app unless you opt in.
+
+Facts
+
+- Developer: Eric Trenkel, independent developer
+- Category: Messaging, Matrix client
+- Price: Free; Sennit Pro is a one-time purchase, no subscription
+- Licence: AGPL-3.0
+- Languages: English, German, Chinese, Hindi, Spanish, Arabic, French, Portuguese
+
+Platforms
+
+- iPhone and iPad: https://apps.apple.com/app/sennit-messenger/id6804951341
+- Android (public beta): https://play.google.com/store/apps/details?id=com.bostrot.weft
+- macOS: brew install --cask bostrot/tap/sennit
+- Windows, Linux, macOS: https://github.com/bostrot/sennit/releases/latest
