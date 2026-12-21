@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run your own Sennit server: Matrix and bridges with Docker Compose – Sennit</title>
+<meta name="description" content="Self-host a Matrix homeserver with mautrix bridges for WhatsApp, Signal, Telegram and more in one Docker Compose stack, with TLS, TURN for calls and push.">
+<link rel="canonical" href="https://sennit.app/guides/self-host-matrix-bridges/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="Run your own Sennit server: Matrix and bridges with Docker Compose – Sennit">
+<meta property="og:description" content="Self-host a Matrix homeserver with mautrix bridges for WhatsApp, Signal, Telegram and more in one Docker Compose stack, with TLS, TURN for calls and push.">
+<meta property="og:url" content="https://sennit.app/guides/self-host-matrix-bridges/">
+<meta property="og:image" content="https://sennit.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "description": "Self-host a Matrix homeserver with mautrix bridges for WhatsApp, Signal, Telegram and more in one Docker Compose stack, with TLS, TURN for calls and push.", "url": "https://sennit.app/guides/self-host-matrix-bridges/", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Get a machine and a domain", "text": "A Linux machine with a public IPv4 address, Docker with the Compose plugin, and DNS records pointing at it."}, {"@type": "HowToStep", "position": 2, "name": "Open the ports", "text": "80 and 443 for the server, 3478 and a UDP range for calls."}, {"@type": "HowToStep", "position": 3, "name": "Configure and start", "text": "Clone the repository, fill in .env, run ./setup.sh and docker compose up -d."}, {"@type": "HowToStep", "position": 4, "name": "Create the first account", "text": "Register in Sennit with the invite code setup.sh printed. The first account is the admin."}, {"@type": "HowToStep", "position": 5, "name": "Connect your networks", "text": "Open Settings → Messengers in Sennit and select Connect for each bridge."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "item": "https://sennit.app/guides/self-host-matrix-bridges/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="../../assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/#download">Download</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="guide">
+  <article class="wrap narrow">
+    <p class="small crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Run your own Sennit server: Matrix and bridges with Docker Compose</h1>
+    <p class="lead">One Compose file for the homeserver, TLS, calls, push and the bridges, the same setup the public Sennit server runs.</p>
+    <p class="small">Updated 2026-12-21</p>
+
+<p>The public Sennit server is a Matrix homeserver with a set of bridges. If you want the same thing on your own machine, so that nobody else holds your bridged chats, the repository has it as one Docker Compose stack in <a href="https://github.com/bostrot/sennit/tree/main/tooling/selfhost"><code>tooling/selfhost</code></a>. Same programs, same versions, same bridge settings, without anything specific to our server.</p>
+<p>This page is the short version. The <a href="https://github.com/bostrot/sennit/blob/main/tooling/selfhost/README.md">full README</a> has every option.</p>
+
+<h2 id="what">What runs</h2>
+<ul class="bullets">
+  <li><strong>tuwunel</strong>, the Matrix homeserver: accounts, rooms, encryption keys, media.</li>
+  <li><strong>Caddy</strong> for HTTPS with Let’s Encrypt, and the well-known files that tell Sennit where everything is.</li>
+  <li><strong>coturn</strong>, so voice and video calls get through NATs and firewalls.</li>
+  <li><strong>One mautrix bridge per network</strong>, each optional.</li>
+  <li><strong>ntfy</strong>, optional, for UnifiedPush on Android phones without Google.</li>
+</ul>
+<p>Encryption, chat history and notifications happen in the app. The server stores and forwards.</p>
+
+<h2 id="need">What you need</h2>
+<ul class="bullets">
+  <li>A Linux machine with a public IPv4 address. 2 GB of memory is enough for the homeserver and a handful of bridges; each bridge adds roughly 50 to 150 MB. Most images are built for amd64 and arm64.</li>
+  <li>Docker Engine with the Compose plugin, version 2.20 or newer.</li>
+  <li>A domain where you can create DNS records: an A record (and AAAA if you have IPv6) for the Matrix host, for example <code>matrix.example.com</code>. If your DNS provider offers a proxy, keep it off for the host that does TURN.</li>
+</ul>
+<p>Open these ports in the firewall, and forward them if the machine is behind a router:</p>
+<table>
+  <thead><tr><th>Port</th><th>Protocol</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td>80</td><td>TCP</td><td>certificates, redirect to HTTPS</td></tr>
+    <tr><td>443</td><td>TCP and UDP</td><td>the app, other Matrix servers, bridge sign-ins</td></tr>
+    <tr><td>3478</td><td>TCP and UDP</td><td>TURN</td></tr>
+    <tr><td>49160–49200</td><td>UDP</td><td>call relay, about two ports per call</td></tr>
+  </tbody>
+</table>
+
+<h2 id="setup">Set it up</h2>
+<pre><code>git clone https://github.com/bostrot/sennit.git
+cd sennit/tooling/selfhost
+cp .env.example .env
+$EDITOR .env           # MATRIX_HOST, BRIDGES, ADMIN_USER, ...
+./setup.sh
+docker compose up -d</code></pre>
+<p><code>setup.sh</code> generates every secret, writes the bridge configs, registrations, well-known files and the Caddyfile into <code>generated/</code>, and starts only the bridges you listed. At the end it prints the registration token. Check that the server answers:</p>
+<pre><code>curl https://matrix.example.com/.well-known/matrix/client
+curl https://matrix.example.com/_matrix/client/versions
+docker compose ps        # every service &quot;healthy&quot; after a minute</code></pre>
+
+<h2 id="bridges">Pick your bridges</h2>
+<p>Set <code>BRIDGES</code> in <code>.env</code> to a comma-separated list, or <code>all</code>:</p>
+<table>
+  <thead><tr><th><code>BRIDGES</code></th><th>Network</th><th>Sign-in from Sennit</th></tr></thead>
+  <tbody>
+    <tr><td><code>whatsapp</code></td><td>WhatsApp</td><td>QR code or pairing code</td></tr>
+    <tr><td><code>signal</code></td><td>Signal</td><td>QR code</td></tr>
+    <tr><td><code>telegram</code></td><td>Telegram</td><td>QR code or phone number; needs an API id and hash from my.telegram.org</td></tr>
+    <tr><td><code>gmessages</code></td><td>Google Messages (SMS, RCS)</td><td>QR code; the phone stays online</td></tr>
+    <tr><td><code>instagram</code></td><td>Instagram</td><td>password or website sign-in</td></tr>
+    <tr><td><code>facebook</code></td><td>Messenger</td><td>password or website sign-in</td></tr>
+    <tr><td><code>discord</code></td><td>Discord</td><td>QR code or token, in the bridge bot’s chat</td></tr>
+    <tr><td><code>slack</code></td><td>Slack</td><td>website sign-in, e-mail code or Slack app</td></tr>
+    <tr><td><code>linkedin</code></td><td>LinkedIn</td><td>website sign-in or password</td></tr>
+    <tr><td><code>twitter</code></td><td>X</td><td>website sign-in or password</td></tr>
+    <tr><td><code>bluesky</code></td><td>Bluesky</td><td>app password</td></tr>
+    <tr><td><code>line</code></td><td>LINE</td><td>QR code or e-mail; amd64 only</td></tr>
+    <tr><td><code>mattermost</code></td><td>Mattermost</td><td>your Mattermost sign-in, password or token; amd64 only</td></tr>
+  </tbody>
+</table>
+<p>The generated configs turn on double puppeting (a message you send from WhatsApp on your phone shows up in Sennit as yours), encryption in the rooms the bridges create, mute sync, and fetch up to 10 000 messages of history per chat when you connect. To add or drop a bridge later, change <code>BRIDGES</code>, run <code>./setup.sh</code> and <code>docker compose up -d --force-recreate</code>.</p>
+
+<h2 id="account">The first account</h2>
+<ol class="numbered">
+  <li>In Sennit, choose <strong>Create account</strong> and enter your Matrix host as the server, a user name and a password.</li>
+  <li>Sennit asks for an invite code: that is <code>REGISTRATION_TOKEN</code> from <code>.env</code>, the one <code>setup.sh</code> printed.</li>
+  <li>The first account on the server becomes its admin. Register yourself first.</li>
+</ol>
+<p>Give the same invite code to the people you want on your server, or set <code>ALLOW_REGISTRATION=false</code> to close sign-up. Then open <strong>Settings → Messengers</strong> in Sennit: every bridge you started has a <strong>Connect</strong> button. Element and other Matrix apps work with this server too.</p>
+
+<h2 id="push">Notifications</h2>
+<p>You don’t have to run anything for push. The App Store and Google Play builds register with Sennit’s push gateway, which wakes the phone through Apple or Google. It only gets the room and event ids and the unread count, never message text or sender; the phone fetches and decrypts the message itself. Your server needs to reach <code>push.bostrot.com</code> on port 443.</p>
+<p>For Android without Google, set <code>NTFY_HOST</code> in <code>.env</code> to start ntfy as a UnifiedPush server, point the ntfy app on the phone at it, and turn on <strong>Settings → Notifications → Background push</strong> in Sennit. Or skip push: on Android, Sennit’s own background connection keeps notifications coming.</p>
+
+<h2 id="backup">Backups and updates</h2>
+<p>Everything that matters is in <code>.env</code> and the Docker volumes named <code>sennit_*</code>: accounts and messages, each bridge’s logins, certificates. The README has a <a href="https://github.com/bostrot/sennit/blob/main/tooling/selfhost/README.md#backups">backup loop</a> that stops the containers and tars every volume. Keep the backups private, they hold every login.</p>
+<p>To update:</p>
+<pre><code>git pull
+./setup.sh
+docker compose pull
+docker compose up -d</code></pre>
+<p>Every image is pinned to a version, so nothing changes until the repository does. Read the bridges’ release notes before big jumps and take a backup first.</p>
+
+<h2 id="trouble">When something doesn’t work</h2>
+<ul class="bullets">
+  <li>Logs: <code>docker compose logs -f tuwunel</code>, or <code>caddy</code>, <code>mautrix-whatsapp</code> and so on.</li>
+  <li>No certificate: ports 80 and 443 have to reach the machine from the internet, and DNS has to point there already.</li>
+  <li>A bridge’s bot doesn’t answer: the homeserver reads registrations only when it starts. <code>docker compose up -d --force-recreate tuwunel</code>.</li>
+  <li>Calls work on Wi-Fi but not on mobile data: UDP 3478 and the relay range aren’t reachable. Check <code>docker compose logs coturn</code>.</li>
+</ul>
+<p>Stuck? Ask in the <a href="https://matrix.to/#/#sennit:matrix.aachen.dev">Sennit Matrix room</a> or <a href="https://github.com/bostrot/sennit/issues">open an issue</a>.</p>
+
+    <aside class="more">
+      <h2>More guides</h2>
+      <ul class="bullets">
+      <li><a href="../all-chats-one-app-desktop/">All your chats in one app on Linux, Mac and Windows</a></li>
+      <li><a href="../local-ai/">Use your own AI model with Sennit: on your device or your own server</a></li>
+      <li><a href="../sennit-web/">Sennit Web: your phone’s chats in a browser</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="../../assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="/">sennit.app</a></li>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="https://erictrenkel.com/apps/sennit/privacy.html">Privacy policy</a></li>
+      <li><a href="https://erictrenkel.com/imprint.html">Imprint</a></li>
+      <li><a href="https://github.com/bostrot/sennit">GitHub</a></li>
+      <li><a href="https://mastodon.social/@bostrot_dev" rel="me">Mastodon</a></li>
+      <li><a href="https://bsky.app/profile/bostrot.com">Bluesky</a></li>
+      <li><a href="/press/">Press kit</a></li>
+    </ul>
+    <p class="small muted">Open source under AGPL-3.0 · © 2026 Eric Trenkel</p>
+  </div>
+</footer>
+</body>
+</html>
