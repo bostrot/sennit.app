@@ -31,6 +31,119 @@ def code(text):
 
 GUIDES = [
     {
+        'slug': 'ai-assistant',
+        'title': 'Let your chats keep your to-do list: Sennit’s AI assistant',
+        'short': 'A to-do list that fills itself from your chats, voice messages as text, reply suggestions, auto-replies, calendar entries and reply reminders.',
+        'description': 'How Sennit’s AI assistant works across WhatsApp, Signal, Telegram and your other chats: a self-maintaining to-do list, voice message transcription, reply suggestions, auto-replies, calendar suggestions and reply reminders, with your own model.',
+        'image': None,
+        'howto': [
+            ('Connect an AI', 'Settings → AI: a model on this device, your own OpenAI-compatible server, or Sennit AI.'),
+            ('Turn on the to-do assistant', 'Open the To-do list from the inbox menu, tap the settings at the top and switch on Keep the list with AI.'),
+            ('Transcribe voice messages', 'Download a speech model under Settings → AI → Manage models and switch on Use for voice messages.'),
+            ('Pick the rest', 'Under Settings → AI → AI features, keep reply suggestions, calendar suggestions and the others you want.'),
+            ('Add auto-reply rules', 'Write a prompt, pick who it answers and when, and Sennit replies for you while the chat stays unread.'),
+        ],
+        'body': f'''
+<p>Most of what you have to do arrives in chats: “can you bring the charger tomorrow?”, “send me the photos”, “dinner on Thursday?”. Sennit reads along, on your phone, and keeps track of it for you. Because it already has your chats from WhatsApp, Signal, Telegram, SMS and the rest in one place, it sees all of it, not one app at a time.</p>
+<p class="note">The AI features are part of <a href="/#download">Sennit Pro</a> in the builds from the stores and the release page, a one-time purchase. A build from source has them all. Pro doesn’t include a model: you use one on your device, on your own server, or the optional Sennit AI service. Reply reminders without AI are free.</p>
+
+<h2 id="connect">1. Connect an AI</h2>
+<p>Open <strong>Settings → AI</strong> and choose where it runs: <strong>On this device</strong>, <strong>My own server</strong> (Ollama, llama.cpp, LM Studio, vLLM or anything with the OpenAI API) or <strong>Sennit AI</strong>. The <a href="../local-ai/">local AI guide</a> has the details. Once an AI is connected, every feature below is on; switch off what you don’t want under <strong>Settings → AI → AI features</strong>.</p>
+
+<h2 id="todo">2. A to-do list that keeps itself</h2>
+<p>Open the inbox menu and choose <strong>To-do list</strong>. You can add to-dos by hand, with a due date. Tap the settings at the top and switch on <strong>Keep the list with AI</strong>, and the list updates itself when someone asks you for something, when you promise something, or when a to-do gets done. Each one says which chat it came from and opens it.</p>
+<ul class="bullets">
+  <li>Only messages that look like a request or a promise go to your AI, with a little context around them. Everything else stays on the device.</li>
+  <li>With Home Assistant connected under <strong>Settings → Integrations</strong>, new to-dos go to a Home Assistant to-do list too, and ticking one off ticks it off in both places.</li>
+</ul>
+
+<h2 id="voice">3. Voice messages as text</h2>
+<p>Under <strong>Settings → AI → Manage models</strong>, download a Whisper speech model and switch on <strong>Use for voice messages</strong>. Voice messages from any network then get a transcript under them, either automatically or with a <strong>Transcribe</strong> action on each one. The audio is transcribed on your phone or computer and never leaves it. If a message was spoken in another language, <strong>Re-transcribe in…</strong> from its menu tries again. You can also point transcription at a Whisper-compatible server of your own instead.</p>
+
+<h2 id="replies">4. Reply suggestions and quick messages</h2>
+<ul class="bullets">
+  <li><strong>Reply suggestions</strong>: one or two short answers on each message notification and above the message field. Tap one to use it.</li>
+  <li><strong>Write with AI</strong>: a button beside Send drafts a reply from the chat, or rewrites what you typed: shorter, friendlier, more formal, spelling fixed.</li>
+  <li><strong>Quick messages</strong>: tap + in a chat and pick Happy Birthday, Thank you, Running late or one of your own. The AI writes it for that chat, in its language, for you to check and send.</li>
+  <li><strong>Translate</strong> a message from its menu.</li>
+</ul>
+<p>With <strong>Personal memory</strong> on, Sennit keeps short notes per chat and per person (nicknames, birthdays, plans, how formal you are with them) and learns how you write. Suggestions then sound like you, not like an assistant. The notes stay on your device, and you can edit, pin or delete each one.</p>
+
+<h2 id="auto">5. Auto-replies</h2>
+<p>Under <strong>Settings → AI → AI features → Auto-reply</strong> you write rules: a prompt such as “Say I’m away until Monday and will read this then”, the people, chats or networks it answers, and the hours it runs. Sennit sends those replies by itself with your model and the last few messages as context. The chat stays unread, so you still come back to it, and no chat gets more than a few automatic replies an hour.</p>
+
+<h2 id="calendar">6. Calendar and reminders</h2>
+<ul class="bullets">
+  <li><strong>Calendar suggestions</strong>: when a chat is about meeting up, Sennit offers to add it to your calendar with a fitting title and the right day, also for “Thursday” or “in two weeks”. You confirm before anything is added.</li>
+  <li>On the phone, the inbox menu has a <strong>Calendar</strong> with agenda and day view. Group chats can be linked to a calendar.</li>
+  <li>Paste a shared calendar’s ICS address under <strong>Settings → Integrations</strong> and reply suggestions and auto-replies know when you’re busy. Only the times go to the AI, never what the events are.</li>
+  <li><strong>Reply reminders</strong> (<strong>Settings → Notifications</strong>): read a message and didn’t answer? Sennit reminds you until you reply or tap Stop reminding. With an AI connected, it skips messages like “ok 👍” that need no answer.</li>
+  <li><strong>Remind me later</strong> right from a notification, and every scheduled message and reminder in one list.</li>
+</ul>
+
+<h2 id="privacy">What leaves your device</h2>
+<p>Sennit decrypts your messages on the device. With models on the device, nothing leaves it. With your own server, text goes only there. With Sennit AI, it is processed on servers in the EU and not stored or used for training. <strong>Settings → AI → Privacy</strong> shows which feature uses what. Every prompt can be read and edited under <strong>Advanced: edit prompts</strong>.</p>
+<p>Newer versions add more to the assistant, such as leaving single chats out of the to-do list and a list that syncs between your devices. See the <a href="{RELEASES}">release notes on GitHub</a>.</p>
+''',
+    },
+    {
+        'slug': 'get-started',
+        'title': 'Get started with Sennit on your phone and connect your messengers',
+        'short': 'Install Sennit on Android or iPhone, create an account and bring in WhatsApp, Signal, Telegram, SMS and the rest.',
+        'description': 'Set up Sennit on Android or iPhone: install it, create a Matrix account, connect WhatsApp, Signal, Telegram, Google Messages and other messengers, and get notifications.',
+        'image': None,
+        'howto': [
+            ('Install Sennit', 'From Google Play or the App Store, or from the GitHub release page.'),
+            ('Create an account', 'Use the public Sennit server or your own Matrix server.'),
+            ('Connect your messengers', 'Settings → Messengers, then Connect next to each network and follow the steps.'),
+            ('Allow notifications', 'Let Sennit send notifications; on Android without Google, use the background connection or UnifiedPush.'),
+            ('Turn on what you want', 'Reply reminders, the AI assistant, Sennit Web and sync between devices.'),
+        ],
+        'body': f'''
+<p>This takes about five minutes, plus a minute per messenger. You need your phone with the messenger apps you want to bring in, because most of them are linked by scanning a code, the same way you link WhatsApp to a computer.</p>
+
+<h2 id="install">1. Install Sennit</h2>
+<p>Sennit is on <a href="{PLAY}">Google Play</a> and the <a href="{APP_STORE}">App Store</a> for iPhone and iPad. Every <a href="{RELEASES}">GitHub release</a> also has an Android APK and the desktop builds; on the computer, follow <a href="../all-chats-one-app-desktop/">the desktop guide</a>.</p>
+
+<h2 id="account">2. Create an account</h2>
+<p>Sennit is a Matrix app, so you need a Matrix account on a server that runs the bridges to the other messengers.</p>
+<ul class="bullets">
+  <li><strong>The public Sennit server</strong>, <code>matrix.aachen.dev</code>, is filled in already. Tap <strong>New here? Create an account</strong>, pick a username and a password. It is a free community server. Its bridges decrypt the chats they carry, so you are trusting whoever runs it, which is us.</li>
+  <li><strong>Your own server</strong>: tap <strong>Change server</strong> and enter its address. To run one with all the bridges, see <a href="../self-host-matrix-bridges/">Run your own Sennit server</a>. A server that gives out accounts by invitation asks for an invite code.</li>
+</ul>
+<p>Already have a Matrix account? Just sign in. After signing in, Sennit asks you to verify the device or set up a key backup, so your encrypted chats stay readable on new devices. Keep the recovery key somewhere safe.</p>
+
+<h2 id="connect">3. Connect your messengers</h2>
+<p>Open <strong>Settings → Messengers</strong>. Every network the server offers has a <strong>Connect</strong> button, and Sennit shows the steps for each one:</p>
+<ul class="bullets">
+  <li><strong>WhatsApp</strong>: in WhatsApp, open Linked devices, tap Link a device and scan the code. On the same phone, choose <strong>Link with phone number instead</strong> and type in the code Sennit shows.</li>
+  <li><strong>Signal</strong>: in Signal, Settings → Linked devices → Link new device, and scan the code.</li>
+  <li><strong>Telegram</strong>: Settings → Devices → Link Desktop Device and scan, or sign in with your phone number.</li>
+  <li><strong>SMS and RCS on Android</strong>: through Google Messages. In Google Messages, Device pairing → QR code scanner. The phone has to stay online.</li>
+  <li><strong>Instagram, Messenger, LinkedIn, Slack, X</strong>: you sign in on their own page inside Sennit.</li>
+  <li><strong>Discord, Bluesky, Mattermost and others</strong>: what the bridge asks for, for example an app password for Bluesky.</li>
+</ul>
+<p>Recent history comes along when you connect, so your chats aren’t empty. Scanning a code from the same phone doesn’t work, so use a second screen (a computer with Sennit Web or the desktop app) or the pairing code where a network offers one.</p>
+<p class="note">Bridges use your own accounts on networks whose terms may not allow it. That’s your call. Bans are rare but possible.</p>
+
+<h2 id="merged">4. One chat per person</h2>
+<p>When the same person writes to you on several networks, Sennit merges them into one chat. Identical names merge by themselves; other matches are suggestions you accept or ignore. Every message shows a small badge for its network, and replies go out on the network the last message came from, or the one you pick. Filter by network in the inbox, or keep a network out of the combined list.</p>
+
+<h2 id="notifications">5. Notifications</h2>
+<p>Allow notifications when Sennit asks. The store builds get push through Apple or Google; the push gateway only sees that something arrived, never the text, and the phone decrypts the message itself. On Android without Google, use Sennit’s own background connection or <a href="https://unifiedpush.org">UnifiedPush</a> under <strong>Settings → Notifications</strong>. Each network and each chat can have its own sound, or be muted.</p>
+
+<h2 id="next">6. What to turn on next</h2>
+<ul class="bullets">
+  <li><strong>Reply reminders</strong> under <strong>Settings → Notifications</strong>, so no chat is left unanswered.</li>
+  <li><strong>The AI assistant</strong>: a to-do list that fills itself from your chats, voice messages as text, reply suggestions and auto-replies. See <a href="../ai-assistant/">the assistant guide</a>.</li>
+  <li><strong>Sennit Web</strong>: your phone’s chats in a computer’s browser. See <a href="../sennit-web/">Sennit Web</a>.</li>
+  <li><strong>Sync between devices</strong> under Settings, so merged chats and settings follow you to the computer.</li>
+  <li><strong>App lock</strong> with a PIN or biometrics.</li>
+</ul>
+<p>Questions? Ask in the <a href="{MATRIX_ROOM}">Sennit Matrix room</a> or on <a href="{GITHUB}/discussions">GitHub Discussions</a>.</p>
+''',
+    },
+    {
         'slug': 'all-chats-one-app-desktop',
         'title': 'All your chats in one app on Linux, Mac and Windows',
         'short': 'Install Sennit on your computer, sign in to a Matrix server and connect WhatsApp, Signal, Telegram and the rest.',
@@ -237,7 +350,7 @@ docker compose up -d''')}
 <p>Tap <strong>Manage models</strong>. Downloads are large; they continue in the background, resume when interrupted, and wait for Wi-Fi unless you allow mobile data. There are three kinds:</p>
 <ul class="bullets">
   <li><strong>AI model</strong>, for replies and writing. The larger one (about 1.2 GB) gives the best answers and needs about 2 GB of free memory, so it is best on devices with 8 GB or more. The smaller one (about 550 MB) is about three times as fast with plainer answers. <strong>Test speed</strong> shows how many tokens a second your device manages. Answers take longer than from a server and use battery while they are written.</li>
-  <li><strong>Speech model</strong>, for voice messages: Whisper (about 60 or 190 MB), or Cohere Transcribe (about 340 MB), which is more accurate in the 14 languages it knows; for other languages an installed Whisper model takes over. Switch on <strong>Use for voice messages</strong>, and choose whether voice messages are transcribed automatically or with a Transcribe action on each one.</li>
+  <li><strong>Speech model</strong>, for voice messages: Whisper (about 60 or 190 MB), or, from version 1.0.34, Cohere Transcribe (about 340 MB), which is more accurate in the 14 languages it knows; for other languages an installed Whisper model takes over. Switch on <strong>Use for voice messages</strong>, and choose whether voice messages are transcribed automatically or with a Transcribe action on each one.</li>
   <li><strong>Search model</strong> (about 23 MB), for search by meaning: “the restaurant Tom recommended” finds the message even if it said “that Italian place”. Switch on <strong>Use for search</strong>; Sennit indexes your messages once.</li>
 </ul>
 <p>With models on the device, nothing you write leaves it.</p>
@@ -455,7 +568,7 @@ def guide_page(g):
 def index_page():
     url = SITE + '/guides/'
     title = 'Sennit guides'
-    description = 'How-tos for Sennit: all your chats in one desktop app, your own Matrix server with bridges, your own AI model, and Sennit Web in the browser.'
+    description = 'How-tos for Sennit: getting started on your phone, the AI assistant with its self-keeping to-do list, all your chats in one desktop app, your own Matrix server with bridges, your own AI model, and Sennit Web in the browser.'
     ld = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -471,7 +584,7 @@ def index_page():
     return head(title, description, url, ld, 1) + f'''<main id="main" class="guide">
   <section class="wrap narrow">
     <h1>Guides</h1>
-    <p class="lead">How to set Sennit up the way you want it: on the desktop, on your own server, with your own AI, in the browser.</p>
+    <p class="lead">How to set Sennit up the way you want it: on your phone, with the AI assistant, on the desktop, on your own server, with your own AI, in the browser.</p>
     <ul class="guide-list">
 {cards}
     </ul>

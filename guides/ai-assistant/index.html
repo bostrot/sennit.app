@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let your chats keep your to-do list: Sennit’s AI assistant – Sennit</title>
+<meta name="description" content="How Sennit’s AI assistant works across WhatsApp, Signal, Telegram and your other chats: a self-maintaining to-do list, voice message transcription, reply suggestions, auto-replies, calendar suggestions and reply reminders, with your own model.">
+<link rel="canonical" href="https://sennit.app/guides/ai-assistant/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="Let your chats keep your to-do list: Sennit’s AI assistant – Sennit">
+<meta property="og:description" content="How Sennit’s AI assistant works across WhatsApp, Signal, Telegram and your other chats: a self-maintaining to-do list, voice message transcription, reply suggestions, auto-replies, calendar suggestions and reply reminders, with your own model.">
+<meta property="og:url" content="https://sennit.app/guides/ai-assistant/">
+<meta property="og:image" content="https://sennit.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Let your chats keep your to-do list: Sennit’s AI assistant", "description": "How Sennit’s AI assistant works across WhatsApp, Signal, Telegram and your other chats: a self-maintaining to-do list, voice message transcription, reply suggestions, auto-replies, calendar suggestions and reply reminders, with your own model.", "url": "https://sennit.app/guides/ai-assistant/", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Connect an AI", "text": "Settings → AI: a model on this device, your own OpenAI-compatible server, or Sennit AI."}, {"@type": "HowToStep", "position": 2, "name": "Turn on the to-do assistant", "text": "Open the To-do list from the inbox menu, tap the settings at the top and switch on Keep the list with AI."}, {"@type": "HowToStep", "position": 3, "name": "Transcribe voice messages", "text": "Download a speech model under Settings → AI → Manage models and switch on Use for voice messages."}, {"@type": "HowToStep", "position": 4, "name": "Pick the rest", "text": "Under Settings → AI → AI features, keep reply suggestions, calendar suggestions and the others you want."}, {"@type": "HowToStep", "position": 5, "name": "Add auto-reply rules", "text": "Write a prompt, pick who it answers and when, and Sennit replies for you while the chat stays unread."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Let your chats keep your to-do list: Sennit’s AI assistant", "item": "https://sennit.app/guides/ai-assistant/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="../../assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/#download">Download</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="guide">
+  <article class="wrap narrow">
+    <p class="small crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Let your chats keep your to-do list: Sennit’s AI assistant</h1>
+    <p class="lead">A to-do list that fills itself from your chats, voice messages as text, reply suggestions, auto-replies, calendar entries and reply reminders.</p>
+    <p class="small">Updated 2026-12-21</p>
+
+<p>Most of what you have to do arrives in chats: “can you bring the charger tomorrow?”, “send me the photos”, “dinner on Thursday?”. Sennit reads along, on your phone, and keeps track of it for you. Because it already has your chats from WhatsApp, Signal, Telegram, SMS and the rest in one place, it sees all of it, not one app at a time.</p>
+<p class="note">The AI features are part of <a href="/#download">Sennit Pro</a> in the builds from the stores and the release page, a one-time purchase. A build from source has them all. Pro doesn’t include a model: you use one on your device, on your own server, or the optional Sennit AI service. Reply reminders without AI are free.</p>
+
+<h2 id="connect">1. Connect an AI</h2>
+<p>Open <strong>Settings → AI</strong> and choose where it runs: <strong>On this device</strong>, <strong>My own server</strong> (Ollama, llama.cpp, LM Studio, vLLM or anything with the OpenAI API) or <strong>Sennit AI</strong>. The <a href="../local-ai/">local AI guide</a> has the details. Once an AI is connected, every feature below is on; switch off what you don’t want under <strong>Settings → AI → AI features</strong>.</p>
+
+<h2 id="todo">2. A to-do list that keeps itself</h2>
+<p>Open the inbox menu and choose <strong>To-do list</strong>. You can add to-dos by hand, with a due date. Tap the settings at the top and switch on <strong>Keep the list with AI</strong>, and the list updates itself when someone asks you for something, when you promise something, or when a to-do gets done. Each one says which chat it came from and opens it.</p>
+<ul class="bullets">
+  <li>Only messages that look like a request or a promise go to your AI, with a little context around them. Everything else stays on the device.</li>
+  <li>With Home Assistant connected under <strong>Settings → Integrations</strong>, new to-dos go to a Home Assistant to-do list too, and ticking one off ticks it off in both places.</li>
+</ul>
+
+<h2 id="voice">3. Voice messages as text</h2>
+<p>Under <strong>Settings → AI → Manage models</strong>, download a Whisper speech model and switch on <strong>Use for voice messages</strong>. Voice messages from any network then get a transcript under them, either automatically or with a <strong>Transcribe</strong> action on each one. The audio is transcribed on your phone or computer and never leaves it. If a message was spoken in another language, <strong>Re-transcribe in…</strong> from its menu tries again. You can also point transcription at a Whisper-compatible server of your own instead.</p>
+
+<h2 id="replies">4. Reply suggestions and quick messages</h2>
+<ul class="bullets">
+  <li><strong>Reply suggestions</strong>: one or two short answers on each message notification and above the message field. Tap one to use it.</li>
+  <li><strong>Write with AI</strong>: a button beside Send drafts a reply from the chat, or rewrites what you typed: shorter, friendlier, more formal, spelling fixed.</li>
+  <li><strong>Quick messages</strong>: tap + in a chat and pick Happy Birthday, Thank you, Running late or one of your own. The AI writes it for that chat, in its language, for you to check and send.</li>
+  <li><strong>Translate</strong> a message from its menu.</li>
+</ul>
+<p>With <strong>Personal memory</strong> on, Sennit keeps short notes per chat and per person (nicknames, birthdays, plans, how formal you are with them) and learns how you write. Suggestions then sound like you, not like an assistant. The notes stay on your device, and you can edit, pin or delete each one.</p>
+
+<h2 id="auto">5. Auto-replies</h2>
+<p>Under <strong>Settings → AI → AI features → Auto-reply</strong> you write rules: a prompt such as “Say I’m away until Monday and will read this then”, the people, chats or networks it answers, and the hours it runs. Sennit sends those replies by itself with your model and the last few messages as context. The chat stays unread, so you still come back to it, and no chat gets more than a few automatic replies an hour.</p>
+
+<h2 id="calendar">6. Calendar and reminders</h2>
+<ul class="bullets">
+  <li><strong>Calendar suggestions</strong>: when a chat is about meeting up, Sennit offers to add it to your calendar with a fitting title and the right day, also for “Thursday” or “in two weeks”. You confirm before anything is added.</li>
+  <li>On the phone, the inbox menu has a <strong>Calendar</strong> with agenda and day view. Group chats can be linked to a calendar.</li>
+  <li>Paste a shared calendar’s ICS address under <strong>Settings → Integrations</strong> and reply suggestions and auto-replies know when you’re busy. Only the times go to the AI, never what the events are.</li>
+  <li><strong>Reply reminders</strong> (<strong>Settings → Notifications</strong>): read a message and didn’t answer? Sennit reminds you until you reply or tap Stop reminding. With an AI connected, it skips messages like “ok 👍” that need no answer.</li>
+  <li><strong>Remind me later</strong> right from a notification, and every scheduled message and reminder in one list.</li>
+</ul>
+
+<h2 id="privacy">What leaves your device</h2>
+<p>Sennit decrypts your messages on the device. With models on the device, nothing leaves it. With your own server, text goes only there. With Sennit AI, it is processed on servers in the EU and not stored or used for training. <strong>Settings → AI → Privacy</strong> shows which feature uses what. Every prompt can be read and edited under <strong>Advanced: edit prompts</strong>.</p>
+<p>Newer versions add more to the assistant, such as leaving single chats out of the to-do list and a list that syncs between your devices. See the <a href="https://github.com/bostrot/sennit/releases/latest">release notes on GitHub</a>.</p>
+
+    <aside class="more">
+      <h2>More guides</h2>
+      <ul class="bullets">
+      <li><a href="../get-started/">Get started with Sennit on your phone and connect your messengers</a></li>
+      <li><a href="../all-chats-one-app-desktop/">All your chats in one app on Linux, Mac and Windows</a></li>
+      <li><a href="../self-host-matrix-bridges/">Run your own Sennit server: Matrix and bridges with Docker Compose</a></li>
+      <li><a href="../local-ai/">Use your own AI model with Sennit: on your device or your own server</a></li>
+      <li><a href="../sennit-web/">Sennit Web: your phone’s chats in a browser</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="../../assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="/">sennit.app</a></li>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="https://erictrenkel.com/apps/sennit/privacy.html">Privacy policy</a></li>
+      <li><a href="https://erictrenkel.com/imprint.html">Imprint</a></li>
+      <li><a href="https://github.com/bostrot/sennit">GitHub</a></li>
+      <li><a href="https://mastodon.social/@bostrot_dev" rel="me">Mastodon</a></li>
+      <li><a href="https://bsky.app/profile/bostrot.com">Bluesky</a></li>
+      <li><a href="/press/">Press kit</a></li>
+    </ul>
+    <p class="small muted">Open source under AGPL-3.0 · © 2026 Eric Trenkel</p>
+  </div>
+</footer>
+</body>
+</html>
