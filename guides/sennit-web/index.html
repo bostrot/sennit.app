@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sennit Web: your phone’s chats in a browser – Sennit</title>
+<meta name="description" content="Sennit Web opens your WhatsApp, Signal, Telegram and other chats in a browser, served by your phone over your local network and end-to-end encrypted, with an optional relay for use away from home.">
+<link rel="canonical" href="https://sennit.app/guides/sennit-web/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="Sennit Web: your phone’s chats in a browser – Sennit">
+<meta property="og:description" content="Sennit Web opens your WhatsApp, Signal, Telegram and other chats in a browser, served by your phone over your local network and end-to-end encrypted, with an optional relay for use away from home.">
+<meta property="og:url" content="https://sennit.app/guides/sennit-web/">
+<meta property="og:image" content="https://sennit.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Sennit Web: your phone’s chats in a browser", "description": "Sennit Web opens your WhatsApp, Signal, Telegram and other chats in a browser, served by your phone over your local network and end-to-end encrypted, with an optional relay for use away from home.", "url": "https://sennit.app/guides/sennit-web/", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Download the browser files", "text": "On the phone, open Settings → Sennit Web and download the browser files once."}, {"@type": "HowToStep", "position": 2, "name": "Turn on serving", "text": "Switch on Serve on this network. The screen shows the address for the browser."}, {"@type": "HowToStep", "position": 3, "name": "Pair the browser", "text": "Tap Pair a browser and scan the QR code with the computer, or open the link there."}, {"@type": "HowToStep", "position": 4, "name": "Optional: reach it from anywhere", "text": "Deploy the relay to your own Cloudflare account and enter its address under Reach from anywhere."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Sennit Web: your phone’s chats in a browser", "item": "https://sennit.app/guides/sennit-web/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="../../assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/#download">Download</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="guide">
+  <article class="wrap narrow">
+    <p class="small crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Sennit Web: your phone’s chats in a browser</h1>
+    <p class="lead">Open your chats in any browser on your computer. Your phone serves the app over your network, end-to-end encrypted.</p>
+    <p class="small">Updated 2026-12-21</p>
+
+<p>Sennit Web is the Sennit app in a browser, served by your phone. The phone runs a small web server on your network, the browser loads the page from it and gets everything else from it too: chats, pictures, sending. Nothing about the browser is stored on a server. Handy on a work computer where you can’t install anything, or on a borrowed laptop.</p>
+
+<h2 id="setup">Set it up</h2>
+<ol class="numbered">
+  <li>On the phone, open <strong>Settings → Sennit Web</strong>.</li>
+  <li>Download the <strong>browser files</strong> once. They aren’t part of the app; Sennit fetches them from the release page and checks their signature before it uses them.</li>
+  <li>Switch on <strong>Serve on this network</strong>. The screen shows the address to open, something like <code>http://192.168.1.20:8787</code>.</li>
+  <li>Tap <strong>Pair a browser</strong> and scan the QR code with the computer’s camera, or copy or share the link to it. The link pairs one browser, once, within 5 minutes, so keep it to yourself.</li>
+</ol>
+<p>That browser is now paired and comes back without a new code. From version 1.0.44 there is a second way: open the address in the browser, select <strong>Connect</strong>, and pick the number the browser shows on your phone.</p>
+<p>Everything else is set on the phone, and the browser follows it.</p>
+
+<h2 id="running">When it works</h2>
+<p>The phone serves only while Sennit runs and Sennit Web is on:</p>
+<ul class="bullets">
+  <li><strong>Android</strong> keeps serving in the background, with a notification while it does.</li>
+  <li><strong>iPhone</strong> stops serving shortly after Sennit leaves the screen.</li>
+  <li><strong>The desktop app</strong> can serve too, while its window is open.</li>
+</ul>
+
+<h2 id="anywhere">From anywhere: the relay</h2>
+<p>On the same network, the browser talks to the phone directly. Away from home it can go through a relay: a small Cloudflare Worker you deploy to your own Cloudflare account. The phone connects out to it, so nothing has to reach in, and it works on mobile data and behind any router. You need a Cloudflare account (the free plan is enough for one person) and Node.js.</p>
+<pre><code>git clone https://github.com/bostrot/sennit.git
+cd sennit/tooling/relay
+npx wrangler login
+npx wrangler deploy</code></pre>
+<p>Wrangler prints the address, for example <code>https://sennit-relay.&lt;you&gt;.workers.dev</code>. On the phone, enter it under <strong>Reach from anywhere</strong>, switch on <strong>Serve through the relay</strong>, and pair the browser with <strong>Pair a browser</strong> under the relay address.</p>
+<p>The relay passes encrypted traffic along and can’t read your chats. It does see when your phone and browsers connect and how much flows, and it serves the page the browser runs, so use your own and not one you don’t trust. Details are in the <a href="https://github.com/bostrot/sennit/blob/main/tooling/relay/README.md">relay README</a>.</p>
+
+<h2 id="security">How it is protected</h2>
+<p>Everything after the page load is end-to-end encrypted between the browser and the phone (X25519 and ChaCha20-Poly1305), so others on the Wi-Fi see only ciphertext. The keys come from pairing; a stranger can’t pair without your phone.</p>
+<p>One limit, said plainly: on the local network the page itself comes over plain HTTP, because a phone on a private address can’t get a certificate a browser trusts. Someone who can tamper with traffic on that network could swap the page. On a network that isn’t yours, use the relay over HTTPS, or don’t use Sennit Web there.</p>
+<p>To end a browser’s access, open <strong>Settings → Sennit Web → Paired browsers</strong> on the phone and tap <strong>Unpair</strong>.</p>
+
+    <aside class="more">
+      <h2>More guides</h2>
+      <ul class="bullets">
+      <li><a href="../all-chats-one-app-desktop/">All your chats in one app on Linux, Mac and Windows</a></li>
+      <li><a href="../self-host-matrix-bridges/">Run your own Sennit server: Matrix and bridges with Docker Compose</a></li>
+      <li><a href="../local-ai/">Use your own AI model with Sennit: on your device or your own server</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="../../assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="/">sennit.app</a></li>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="https://erictrenkel.com/apps/sennit/privacy.html">Privacy policy</a></li>
+      <li><a href="https://erictrenkel.com/imprint.html">Imprint</a></li>
+      <li><a href="https://github.com/bostrot/sennit">GitHub</a></li>
+      <li><a href="https://mastodon.social/@bostrot_dev" rel="me">Mastodon</a></li>
+      <li><a href="https://bsky.app/profile/bostrot.com">Bluesky</a></li>
+      <li><a href="/press/">Press kit</a></li>
+    </ul>
+    <p class="small muted">Open source under AGPL-3.0 · © 2026 Eric Trenkel</p>
+  </div>
+</footer>
+</body>
+</html>

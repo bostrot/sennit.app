@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use your own AI model with Sennit: on your device or your own server – Sennit</title>
+<meta name="description" content="Run Sennit’s AI features on your own model: on-device voice transcription, on-device semantic search, and reply suggestions from Ollama, llama.cpp, LM Studio or any OpenAI-compatible server.">
+<link rel="canonical" href="https://sennit.app/guides/local-ai/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sennit">
+<meta property="og:title" content="Use your own AI model with Sennit: on your device or your own server – Sennit">
+<meta property="og:description" content="Run Sennit’s AI features on your own model: on-device voice transcription, on-device semantic search, and reply suggestions from Ollama, llama.cpp, LM Studio or any OpenAI-compatible server.">
+<meta property="og:url" content="https://sennit.app/guides/local-ai/">
+<meta property="og:image" content="https://sennit.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://analytics.bostrot.com/js/pa-eCix7dilxrqQ80bx3yn-F.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Use your own AI model with Sennit: on your device or your own server", "description": "Run Sennit’s AI features on your own model: on-device voice transcription, on-device semantic search, and reply suggestions from Ollama, llama.cpp, LM Studio or any OpenAI-compatible server.", "url": "https://sennit.app/guides/local-ai/", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Choose where the AI runs", "text": "Settings → AI: on this device, on your own server, or per feature under Advanced."}, {"@type": "HowToStep", "position": 2, "name": "On the device: download models", "text": "Under Manage models, download an AI model, a speech model for voice messages and a search model."}, {"@type": "HowToStep", "position": 3, "name": "Or on your server: enter the endpoint", "text": "Under My own server, enter the base URL of any OpenAI-compatible server, the model and an API key if it needs one."}, {"@type": "HowToStep", "position": 4, "name": "Pick the features", "text": "Under AI features, keep what you want: suggestions, drafts, translation, reminders and more."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Use your own AI model with Sennit: on your device or your own server", "item": "https://sennit.app/guides/local-ai/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="../../assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/#download">Download</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="guide">
+  <article class="wrap narrow">
+    <p class="small crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Use your own AI model with Sennit: on your device or your own server</h1>
+    <p class="lead">Reply suggestions, voice transcription and search by meaning, with a model on your phone or computer, or on an OpenAI-compatible server you run.</p>
+    <p class="small">Updated 2026-12-21</p>
+
+<p>Sennit’s AI features don’t need a cloud service. They can run on a model on your phone or computer, or on a server you run yourself, with Ollama, llama.cpp, LM Studio, vLLM or anything else that speaks the OpenAI API. Then the text of your chats stays on your own machines.</p>
+<p class="note">The AI features (reply suggestions, drafts, auto-replies, the to-do assistant, search by meaning and voice transcription) are part of <a href="/#download">Sennit Pro</a> in the builds from the stores and the release page, a one-time purchase. A build from source has them all. Messaging, keyword search and everything else is free.</p>
+
+<h2 id="where">Choose where the AI runs</h2>
+<p>Open <strong>Settings → AI</strong>. At the top, Sennit asks where its AI should run:</p>
+<ul class="bullets">
+  <li><strong>On this device</strong>: private and offline, after a model download.</li>
+  <li><strong>My own server</strong>: any OpenAI-compatible server.</li>
+  <li><strong>Sennit AI</strong>: our optional hosted service in the EU, for people who don’t want to run a model at all.</li>
+</ul>
+<p>That choice applies to every feature. Under <strong>Advanced</strong> you can send single features elsewhere, for example replies to your server while search and voice stay on the device.</p>
+
+<h2 id="device">On the device</h2>
+<p>Tap <strong>Manage models</strong>. Downloads are large; they continue in the background, resume when interrupted, and wait for Wi-Fi unless you allow mobile data. There are three kinds:</p>
+<ul class="bullets">
+  <li><strong>AI model</strong>, for replies and writing. The larger one (about 1.2 GB) gives the best answers and needs about 2 GB of free memory, so it is best on devices with 8 GB or more. The smaller one (about 550 MB) is about three times as fast with plainer answers. <strong>Test speed</strong> shows how many tokens a second your device manages. Answers take longer than from a server and use battery while they are written.</li>
+  <li><strong>Speech model</strong>, for voice messages: Whisper (about 60 or 190 MB), or Cohere Transcribe (about 340 MB), which is more accurate in the 14 languages it knows; for other languages an installed Whisper model takes over. Switch on <strong>Use for voice messages</strong>, and choose whether voice messages are transcribed automatically or with a Transcribe action on each one.</li>
+  <li><strong>Search model</strong> (about 23 MB), for search by meaning: “the restaurant Tom recommended” finds the message even if it said “that Italian place”. Switch on <strong>Use for search</strong>; Sennit indexes your messages once.</li>
+</ul>
+<p>With models on the device, nothing you write leaves it.</p>
+
+<h2 id="server">On your own server</h2>
+<p>Choose <strong>My own server</strong> and <strong>Set up server</strong>, then fill in:</p>
+<ul class="bullets">
+  <li><strong>Base URL</strong>: the server’s OpenAI-compatible address. It usually ends in <code>/v1</code>, for Ollama for example <code>http://192.168.1.10:11434/v1</code>.</li>
+  <li><strong>Model</strong>: the model name the server knows.</li>
+  <li><strong>API key</strong>, if the server wants one. It is kept in the system keychain.</li>
+</ul>
+<p><strong>Test connection</strong> checks it. <strong>Detect</strong> asks the server for the model’s context window and answer length, which decide how much of a chat the model reads at once; if the server doesn’t say, type them in. Two switches help with local models:</p>
+<ul class="bullets">
+  <li><strong>Thinking model</strong> gives the model room to reason before it answers. It is on by default for self-hosted models.</li>
+  <li><strong>Model for reply suggestions</strong> lets a small or non-thinking model on the same server write the reply chips on notifications, so they show up faster.</li>
+</ul>
+<p>The same server can also do transcription (a Whisper-compatible endpoint) and search embeddings. A model on the device takes over from the endpoint when one is installed and switched on.</p>
+<p>Your phone has to reach the server, of course: on your home network, or through a VPN when you’re out.</p>
+
+<h2 id="features">What it does</h2>
+<p>Under <strong>Settings → AI → AI features</strong>, everything is on once an AI is connected; switch off what you don’t want:</p>
+<ul class="bullets">
+  <li>Reply suggestions on notifications and above the message field.</li>
+  <li>A button beside Send that drafts a reply from the chat, or rewrites what you typed: shorter, friendlier, more formal, spelling fixed.</li>
+  <li>Translating a message from its menu.</li>
+  <li>Reply reminders that skip messages like “ok 👍”.</li>
+  <li>Calendar suggestions when a chat is about meeting up, and a to-do list from what was asked and promised.</li>
+  <li>Auto-reply rules that run only during the hours you set.</li>
+</ul>
+<p>Every prompt can be edited under <strong>Advanced: edit prompts</strong>, and reset to the built-in one.</p>
+
+<h2 id="privacy">What leaves your device</h2>
+<p>Sennit decrypts messages on the device. A model on the device keeps them there. When a feature sends an end-to-end encrypted chat to a server, that text leaves end-to-end encryption for the request, and what the server keeps is up to the server. That’s why your own server is the point: point it at software you run, and the text never leaves your network. <strong>Settings → AI → Privacy</strong> shows what is in use and where it goes.</p>
+
+    <aside class="more">
+      <h2>More guides</h2>
+      <ul class="bullets">
+      <li><a href="../all-chats-one-app-desktop/">All your chats in one app on Linux, Mac and Windows</a></li>
+      <li><a href="../self-host-matrix-bridges/">Run your own Sennit server: Matrix and bridges with Docker Compose</a></li>
+      <li><a href="../sennit-web/">Sennit Web: your phone’s chats in a browser</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><img src="../../assets/icon-192.png" width="24" height="24" alt="">Sennit</p>
+    <ul>
+      <li><a href="/">sennit.app</a></li>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="https://erictrenkel.com/apps/sennit/privacy.html">Privacy policy</a></li>
+      <li><a href="https://erictrenkel.com/imprint.html">Imprint</a></li>
+      <li><a href="https://github.com/bostrot/sennit">GitHub</a></li>
+      <li><a href="https://mastodon.social/@bostrot_dev" rel="me">Mastodon</a></li>
+      <li><a href="https://bsky.app/profile/bostrot.com">Bluesky</a></li>
+      <li><a href="/press/">Press kit</a></li>
+    </ul>
+    <p class="small muted">Open source under AGPL-3.0 · © 2026 Eric Trenkel</p>
+  </div>
+</footer>
+</body>
+</html>

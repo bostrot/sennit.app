@@ -3,8 +3,8 @@
 
     python3 build.py
 
-Writes index.html (English), de/index.html (German), the Sennit Pro thank-you
-pages, the redirect pages and sitemap.xml. Edit the strings below, run it,
+Writes index.html (English), de/index.html (German), the guides under
+/guides/ (from guides.py), the Sennit Pro thank-you pages, the redirect pages and sitemap.xml. Edit the strings below, run it,
 commit the output: GitHub Pages serves the repository as it is, there is no
 build step on the server.
 """
@@ -122,6 +122,7 @@ STRINGS = {
         'privacy': 'Privacy policy', 'terms': 'Terms', 'imprint': 'Imprint', 'support': 'Support',
         'license': 'Open source under AGPL-3.0',
         'press': 'Press kit',
+        'guides': 'Guides',
         'lang_other': ('de', '/de/', 'Deutsch'),
         'badge_apple': 'Download on the App Store', 'badge_play': 'Get it on Google Play',
     },
@@ -185,6 +186,7 @@ STRINGS = {
         'privacy': 'Datenschutz', 'terms': 'Nutzungsbedingungen', 'imprint': 'Impressum', 'support': 'Support',
         'license': 'Open Source unter AGPL-3.0',
         'press': 'Presse',
+        'guides': 'Anleitungen (Englisch)',
         'lang_other': ('en', '/', 'English'),
         'badge_apple': 'Laden im App Store', 'badge_play': 'Jetzt bei Google Play',
     },
@@ -383,6 +385,7 @@ def page(lang):
       <li><a href="{GITHUB}">GitHub</a></li>
       <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
       <li><a href="{BLUESKY}">Bluesky</a></li>
+      <li><a href="/guides/">{e(s['guides'])}</a></li>
       <li><a href="/press/">{e(s['press'])}</a></li>
       <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
     </ul>
@@ -867,6 +870,8 @@ def main():
     for name in ('horizontal', 'vertical'):
         srt_to_vtt(f'press/assets/video/sennit-pro-{name}.en.srt',
                    f'press/assets/video/sennit-pro-{name}.en.vtt')
+    import guides  # imports this module, so only once it is fully loaded
+    guide_paths = guides.write_all(write)
     for name, (target, title) in REDIRECTS.items():
         write(f'{name}/index.html', redirect(target, title))
     today = datetime.date.today().isoformat()
@@ -876,6 +881,8 @@ def main():
         f'<xhtml:link rel="alternate" hreflang="de" href="{SITE}/de/"/></url>'
         for l in STRINGS)
     urls += f'\n  <url><loc>{SITE}/press/</loc><lastmod>{today}</lastmod></url>'
+    urls += ''.join(f'\n  <url><loc>{SITE}{path}</loc><lastmod>{guides.UPDATED}</lastmod></url>'
+                    for path in guide_paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '\n</urlset>\n')

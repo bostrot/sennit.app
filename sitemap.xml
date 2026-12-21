@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://sennit.app/</loc><lastmod>2026-12-15</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sennit.app/"/><xhtml:link rel="alternate" hreflang="de" href="https://sennit.app/de/"/></url>
-  <url><loc>https://sennit.app/de/</loc><lastmod>2026-12-15</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sennit.app/"/><xhtml:link rel="alternate" hreflang="de" href="https://sennit.app/de/"/></url>
-  <url><loc>https://sennit.app/press/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://sennit.app/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sennit.app/"/><xhtml:link rel="alternate" hreflang="de" href="https://sennit.app/de/"/></url>
+  <url><loc>https://sennit.app/de/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sennit.app/"/><xhtml:link rel="alternate" hreflang="de" href="https://sennit.app/de/"/></url>
+  <url><loc>https://sennit.app/press/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://sennit.app/guides/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://sennit.app/guides/all-chats-one-app-desktop/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://sennit.app/guides/self-host-matrix-bridges/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://sennit.app/guides/local-ai/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://sennit.app/guides/sennit-web/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
