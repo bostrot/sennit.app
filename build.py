@@ -11,6 +11,7 @@ build step on the server.
 
 import datetime
 import html
+import re
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -105,6 +106,8 @@ STRINGS = {
             'This website counts visits with Plausible, hosted by us in the EU: no cookies, no personal data.',
             'Open source under AGPL-3.0. Read it, build it, host it.',
         ],
+        'media_title': 'Media on the Sennit community server',
+        'media_text': 'To keep the server fast and free, we no longer keep copies of photos, videos and files forever. Bridged chats (WhatsApp, Telegram, Signal …) now load media straight from the original network when you open it, like WhatsApp does. Files sent in encrypted chats and files you upload from Sennit are kept for **30 days**. After that, older media may no longer be shown. Messages themselves stay. Save anything you want to keep to your device.',
         'how_title': 'How it works',
         'how': [
             ('Run a homeserver', 'Synapse or any Matrix server you control, at home or on a VPS.'),
@@ -169,6 +172,8 @@ STRINGS = {
             'Diese Website zählt Besuche mit Plausible, von uns in der EU gehostet: keine Cookies, keine personenbezogenen Daten.',
             'Open Source unter AGPL-3.0. Lesen, bauen, selbst hosten.',
         ],
+        'media_title': 'Medien auf dem Sennit-Community-Server',
+        'media_text': 'Damit der Server schnell und kostenlos bleibt, speichern wir Fotos, Videos und Dateien nicht mehr dauerhaft. In verbundenen Chats (WhatsApp, Telegram, Signal …) werden Medien jetzt beim Öffnen direkt aus dem ursprünglichen Netzwerk geladen, so wie bei WhatsApp. Dateien aus verschlüsselten Chats und Dateien, die du in Sennit hochlädst, bleiben **30 Tage** gespeichert. Danach werden ältere Medien eventuell nicht mehr angezeigt. Die Nachrichten selbst bleiben erhalten. Was du behalten willst, speichere bitte auf deinem Gerät.',
         'how_title': 'So funktioniert’s',
         'how': [
             ('Homeserver betreiben', 'Synapse oder ein anderer Matrix-Server unter deiner Kontrolle, zu Hause oder auf einem VPS.'),
@@ -200,6 +205,11 @@ STRINGS = {
 
 def e(text):
     return html.escape(text, quote=True)
+
+
+def strong(text):
+    """Escapes [text] and turns **bold** into <strong>."""
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', e(text))
 
 
 def icon(name):
@@ -345,6 +355,10 @@ def page(lang):
 {points}
         </ul>
         <p><a href="{PRIVACY}">{e(s['privacy'])} →</a></p>
+        <div class="media-note">
+          <h3>{e(s['media_title'])}</h3>
+          <p>{strong(s['media_text'])}</p>
+        </div>
       </div>
       <div>
         <h2>{e(s['how_title'])}</h2>
