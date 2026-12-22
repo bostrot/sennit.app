@@ -12,7 +12,7 @@ become the HowTo structured data, so keep them in the same order as the page.
 import datetime
 import json
 
-from build import (ANALYTICS, APP_STORE, GITHUB, IMPRINT, MASTODON, BLUESKY,
+from build import (OSA_BADGE, ANALYTICS, APP_STORE, GITHUB, IMPRINT, MASTODON, BLUESKY,
                    MATRIX_ROOM, PLAY, PRIVACY, RELEASES, SITE, STRINGS, badges,
                    e)
 
@@ -496,6 +496,7 @@ def foot(depth):
       <li><a href="{BLUESKY}">Bluesky</a></li>
       <li><a href="/press/">{e(s['press'])}</a></li>
     </ul>
+    {OSA_BADGE}
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
   </div>
 </footer>

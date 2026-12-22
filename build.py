@@ -26,6 +26,11 @@ IMPRINT = 'https://erictrenkel.com/imprint.html'
 MATRIX_ROOM = 'https://matrix.to/#/#sennit:matrix.aachen.dev'
 MASTODON = 'https://mastodon.social/@bostrot_dev'
 BLUESKY = 'https://bsky.app/profile/bostrot.com'
+# The "as seen on" badge opensourcealternatives.to asks for on free listings,
+# their snippet unchanged except for the size.
+OSA_BADGE = ('<p class="osa"><a href="https://www.opensourcealternatives.to"><img '
+             'src="https://www.opensourcealternatives.to/badge-osa.svg" '
+             'alt="As seen on Open Source Alternatives" width="216" height="16"></a></p>')
 
 # Plausible on analytics.bostrot.com, site "website.sennit.app": the website's
 # own site, apart from the app's "sennit.app". Cookieless; the script sets
@@ -389,6 +394,7 @@ def page(lang):
       <li><a href="/press/">{e(s['press'])}</a></li>
       <li><a href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{e(other_name)}</a></li>
     </ul>
+    {OSA_BADGE}
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
   </div>
 </footer>
@@ -795,6 +801,7 @@ def press_page():
       <li><a href="{MASTODON}" rel="me">Mastodon</a></li>
       <li><a href="{BLUESKY}">Bluesky</a></li>
     </ul>
+    {OSA_BADGE}
     <p class="small muted">{e(s['license'])} · © {datetime.date.today().year} Eric Trenkel</p>
   </div>
 </footer>
