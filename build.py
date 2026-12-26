@@ -531,6 +531,56 @@ def thanks_page(lang):
 '''
 
 
+def designs_page():
+    # Reachable by address only: noindex, and in no menu, sitemap or other page.
+    s = STRINGS['en']
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four designs – Sennit</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+{ANALYTICS}
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" width="32" height="32" alt="">Sennit</a>
+  </nav>
+</header>
+<main id="main" class="wrap" style="padding-block:64px 24px">
+  <h1>Same chats. Four designs.</h1>
+  <p class="lead">Classic, Clean, Bold and Now are four designs for Sennit. The look changes, your chats stay the same.</p>
+  <div class="videos" style="margin-top:32px">
+    <figure>
+      <div class="frame"><video controls playsinline preload="none" poster="poster-horizontal.webp" width="1920" height="1080" aria-label="The four designs, landscape video"><source src="sennit-designs-horizontal.mp4" type="video/mp4">{e(s['video_fallback'])}</video></div>
+      <figcaption>Landscape, 16:9</figcaption>
+    </figure>
+    <figure class="tall">
+      <div class="frame"><video controls playsinline preload="none" poster="poster-vertical.webp" width="1080" height="1920" aria-label="The four designs, portrait video"><source src="sennit-designs-vertical.mp4" type="video/mp4">{e(s['video_fallback'])}</video></div>
+      <figcaption>Portrait, 9:16</figcaption>
+    </figure>
+  </div>
+  <p class="small" style="margin-top:28px">AI features: Sennit Pro, in-app purchase. The people and chats shown are invented.</p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="{PRIVACY}">{e(s['privacy'])}</a></li>
+      <li><a href="{IMPRINT}">{e(s['imprint'])}</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
 def redirect(target, title):
     return f'''<!doctype html>
 <html lang="en">
@@ -885,6 +935,7 @@ def main():
     write('de/index.html', page('de'))
     write('thanks/index.html', thanks_page('en'))
     write('de/thanks/index.html', thanks_page('de'))
+    write('designs/index.html', designs_page())
     write('press/press-text.txt', press_text())
     press_zip()
     write('press/index.html', press_page())
