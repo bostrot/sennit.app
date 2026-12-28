@@ -75,11 +75,11 @@ STRINGS = {
         'skip': 'Skip to content',
         'nav_features': 'Features', 'nav_privacy': 'Privacy', 'nav_download': 'Download',
         'tagline': 'Every conversation, one thread.',
-        'hero': 'One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, end-to-end encrypted, open source.',
+        'hero': 'One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, open source.',
         'desktop_link': 'Desktop downloads',
         'shot_alt': 'Sennit inbox with chats from WhatsApp, Signal and Telegram',
         'video_title': 'See it in 58 seconds',
-        'video_note': 'Demo data, real app. The voice-over is AI-generated.',
+        'video_note': 'Demo data, real app. The voice-over is AI-generated. The end-to-end encryption in the video is for chats between Matrix users; bridges have to read messages to pass them on.',
         'video_fallback': 'Your browser cannot play this video.',
         'networks_title': 'Bring the networks you already use',
         'networks_note': 'Each network connects through a bridge on your Matrix homeserver. Scan a QR code in the app and you are in.',
@@ -100,7 +100,7 @@ STRINGS = {
         'privacy_title': 'Your server. Your bridges. Your data.',
         'privacy_points': [
             'Sennit is the client. Messages live on the Matrix homeserver you choose: your own, or our optional community server.',
-            'End-to-end encrypted with device verification, cross-signing and key backup.',
+            'Chats between Matrix users can be end-to-end encrypted, with device verification, cross-signing and key backup. A bridge to another messenger has to read messages to pass them on.',
             'Voice transcription, semantic search and AI can run entirely on your device.',
             'No analytics in the app unless you opt in. No ads, no tracking.',
             'This website counts visits with Plausible, hosted by us in the EU: no cookies, no personal data.',
@@ -141,11 +141,11 @@ STRINGS = {
         'skip': 'Zum Inhalt springen',
         'nav_features': 'Funktionen', 'nav_privacy': 'Datenschutz', 'nav_download': 'Download',
         'tagline': 'Jedes Gespräch, ein Faden.',
-        'hero': 'Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Ende-zu-Ende-verschlüsselt, Open Source.',
+        'hero': 'Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Open Source.',
         'desktop_link': 'Für den Desktop',
         'shot_alt': 'Sennit-Posteingang mit Chats aus WhatsApp, Signal und Telegram',
         'video_title': 'In 58 Sekunden erklärt',
-        'video_note': 'Echte App, Demodaten. Die Stimme ist KI-generiert. Video auf Englisch.',
+        'video_note': 'Echte App, Demodaten. Die Stimme ist KI-generiert. Video auf Englisch. Die Ende-zu-Ende-Verschlüsselung im Video gilt für Chats zwischen Matrix-Nutzern; Bridges müssen Nachrichten lesen, um sie weiterzugeben.',
         'video_fallback': 'Dein Browser kann dieses Video nicht abspielen.',
         'networks_title': 'Bring die Netzwerke mit, die du schon nutzt',
         'networks_note': 'Jedes Netzwerk verbindet sich über eine Bridge auf deinem Matrix-Homeserver. QR-Code in der App scannen, fertig.',
@@ -166,7 +166,7 @@ STRINGS = {
         'privacy_title': 'Dein Server. Deine Bridges. Deine Daten.',
         'privacy_points': [
             'Sennit ist der Client. Nachrichten liegen auf dem Matrix-Homeserver deiner Wahl: deinem eigenen oder unserem optionalen Community-Server.',
-            'Ende-zu-Ende-verschlüsselt, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup.',
+            'Chats zwischen Matrix-Nutzern können Ende-zu-Ende-verschlüsselt sein, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup. Eine Bridge zu einem anderen Messenger muss Nachrichten lesen, um sie weiterzugeben.',
             'Sprach-Transkription, semantische Suche und KI können komplett auf deinem Gerät laufen.',
             'Keine Statistik in der App ohne deine Zustimmung. Keine Werbung, kein Tracking.',
             'Diese Website zählt Besuche mit Plausible, von uns in der EU gehostet: keine Cookies, keine personenbezogenen Daten.',
@@ -615,13 +615,13 @@ PRESS_ZIP = 'sennit-press-kit.zip'
 PRESS = {
     'title': 'Sennit press kit',
     'description': 'Descriptions, screenshots, the video, logos and facts about Sennit, the open-source messenger that brings your chat networks into one inbox.',
-    'short': 'Sennit is an open-source messenger for Android, iOS and desktop that brings WhatsApp, Signal, Telegram, Instagram and more into one inbox through Matrix bridges. The same person across networks becomes one conversation. End-to-end encrypted on Matrix, self-hostable, no ads or tracking. Messaging is free; Sennit Pro adds private AI features.',
+    'short': 'Sennit is an open-source messenger for Android, iOS and desktop that brings WhatsApp, Signal, Telegram and more into one inbox through Matrix bridges, which read messages to pass them on. The same person across networks becomes one chat. Chats between Matrix users can be end-to-end encrypted. Self-hostable, no ads or tracking. Messaging is free; Sennit Pro adds private AI features.',
     'long': 'Sennit is an open-source messenger that brings WhatsApp, Signal, Telegram, Instagram, LinkedIn, Discord, Google Messages, SMS and more into a single inbox. It is a Matrix client built around bridges: each network connects through a bridge on a Matrix homeserver, either one the user runs or Sennit’s optional community server, and signing in to a network takes a QR code scan in the app. When the same person writes on several networks, Sennit merges them into one conversation, and every message keeps a badge that shows where it came from and where a reply goes. Sennit runs on Android, iPhone and iPad, macOS, Windows and Linux, and Sennit Web opens the same chats in any browser. Messaging, calls, merged chats, search and backups are free. Sennit Pro, a one-time purchase with no subscription, adds AI reply suggestions, auto-replies, dates and to-dos picked up from chats, reply reminders, semantic search, voice transcription, an MCP server and smart-home integrations. The AI runs on a model the user brings, on their own server or on the device, or on Sennit AI, an optional service hosted in the EU. Sennit is open source under the AGPL-3.0 and made by independent developer Eric Trenkel.',
-    'short_de': 'Sennit ist ein Open-Source-Messenger für Android, iOS und Desktop, der WhatsApp, Signal, Telegram, Instagram und mehr über Matrix-Bridges in einem Posteingang vereint. Dieselbe Person in mehreren Netzwerken wird ein Gespräch. Ende-zu-Ende-verschlüsselt über Matrix, selbst hostbar, ohne Werbung und Tracking. Schreiben ist kostenlos; Sennit Pro bringt private KI-Funktionen.',
+    'short_de': 'Sennit ist ein Open-Source-Messenger für Android, iOS und Desktop, der WhatsApp, Signal, Telegram und mehr in einem Posteingang vereint, über Matrix-Bridges, die Nachrichten lesen, um sie weiterzugeben. Dieselbe Person in mehreren Netzwerken wird ein Chat. Chats zwischen Matrix-Nutzern können Ende-zu-Ende-verschlüsselt sein. Selbst hostbar, ohne Werbung und Tracking. Schreiben ist kostenlos; Sennit Pro bringt private KI-Funktionen.',
     'free': [
         ('One inbox', 'WhatsApp, Signal, Telegram, Instagram, Messenger, LinkedIn, Discord, Slack, Google Messages, Google Chat, Bluesky, Mattermost, SMS and Matrix in one list, with a rail to filter by network.'),
         ('Merged contacts', 'The same person on several networks becomes one chat. Each message shows its network, and replies go where the last message came from or where you choose.'),
-        ('Encryption', 'End-to-end encryption through Matrix, with device verification, cross-signing and key backup.'),
+        ('Encryption', 'Chats between Matrix users can be end-to-end encrypted, with device verification, cross-signing and key backup. Bridges have to read messages to pass them on.'),
         ('Everyday messaging', 'Calls, voice messages, polls, reactions with any emoji, location sharing, scheduled messages, reminders, broadcast lists and disappearing messages.'),
         ('Notifications without Google', 'A built-in connection service or UnifiedPush, besides the regular push on the store builds.'),
         ('Every screen', 'Android, iPhone, iPad, macOS, Windows and Linux, widgets and watch companions, and Sennit Web: your chats in any browser, served from your phone.'),
@@ -635,7 +635,7 @@ PRESS = {
         ('Integrations', 'An MCP server for your own agents, Home Assistant, paperless-ngx and shared calendars.'),
     ],
     'privacy': [
-        ('Chats on Matrix are end-to-end encrypted.', 'Between Matrix users, only the devices in the conversation can read messages, not the server.'),
+        ('Chats between Matrix users can be end-to-end encrypted.', 'Then only the devices in the conversation can read messages, not the server.'),
         ('Bridged chats are decrypted on the bridge.', 'To reach WhatsApp, Signal, Telegram and the others, a bridge on the Matrix server signs in to your account on that network. The network’s own encryption ends at the bridge, because the bridge has to decrypt each message to pass it on to your devices. On our community server that bridge is ours: we respect your privacy and don’t read your messages.'),
         ('You can host it all yourself.', 'If you would rather not trust anyone with your bridged chats, run the homeserver and the bridges yourself. Sennit’s repository includes a Docker Compose stack that sets up the server, every bridge, calls and push in one go.'),
         ('AI stays where you put it.', 'The AI features run on your device or on a server you choose. Sennit AI, the optional hosted service, runs an open model at an AI inference provider in the EU, behind our own gateway, and does not store prompts or replies.'),
@@ -754,7 +754,7 @@ def press_page():
 
   <section id="about" class="wrap narrow" aria-labelledby="about-title">
     <h2 id="about-title">About Sennit</h2>
-    <h3>In 50 words</h3>
+    <h3>In 60 words</h3>
     <p class="quote">{e(t['short'])}</p>
     <h3>In one paragraph</h3>
     <p class="quote">{e(t['long'])}</p>
@@ -826,7 +826,7 @@ def press_page():
 
   <section class="wrap" aria-labelledby="vid-title">
     <h2 id="vid-title">Video</h2>
-    <p class="center muted">Sennit Pro in under a minute, in English. Demo data, real app; the voice-over is AI-generated. Subtitles are included.</p>
+    <p class="center muted">Sennit Pro in under a minute, in English. Demo data, real app; the voice-over is AI-generated. Subtitles are included. The end-to-end encryption in the video is for chats between Matrix users; bridges have to read messages to pass them on.</p>
     <div class="videos">
       <figure>
         <div class="frame"><video controls playsinline preload="none" poster="assets/preview/video-horizontal.webp" width="1920" height="1080"><source src="assets/video/sennit-pro-horizontal-1080p.mp4" type="video/mp4"><track kind="subtitles" src="assets/video/sennit-pro-horizontal.en.vtt" srclang="en" label="English">{e(s['video_fallback'])}</video></div>
@@ -879,7 +879,7 @@ def press_text():
     t = PRESS
     lines = ['Sennit press kit', '', 'Website: ' + SITE + '/', 'Press kit: ' + SITE + '/press/',
              'Source code: ' + GITHUB, 'Contact (Matrix): ' + MATRIX_CONTACT, '',
-             'In 50 words', '', t['short'], '', 'In one paragraph', '', t['long'], '',
+             'In 60 words', '', t['short'], '', 'In one paragraph', '', t['long'], '',
              'Auf Deutsch, kurz', '', t['short_de'], '', 'Key features (free)', '']
     lines += [f'- {a}: {b}' for a, b in t['free']]
     lines += ['', 'Sennit Pro, bought once', '']

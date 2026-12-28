@@ -22,7 +22,7 @@ RELAY = REPO_FILE + 'tooling/relay/README.md'
 
 # Date shown on the pages and used as dateModified. Bump it when a guide's
 # content changes, not on every build.
-UPDATED = '2026-12-21'
+UPDATED = '2026-12-28'
 
 
 def code(text):
@@ -188,7 +188,7 @@ sudo dnf install gtk3 libsecret sqlite-libs mpv-libs              # Fedora''')}
   <li><strong>The public Sennit server</strong>, <code>matrix.aachen.dev</code>. It is the default on the sign-in screen and the quickest start. It is a free community server, with no guarantees. One thing to know: to reach WhatsApp, Telegram and the others, a bridge has to decrypt your chats from those networks, so whoever runs the server could technically read them. On the community server that is us. We don’t read your messages, but you are trusting us with that.</li>
   <li><strong>Your own server.</strong> If you’d rather not trust anyone with your bridged chats, run the homeserver and the bridges yourself. Sennit’s repository has a Docker Compose stack for exactly that: <a href="../self-host-matrix-bridges/">Run your own Sennit server</a>.</li>
 </ul>
-<p>In Sennit, choose <strong>Create account</strong>, enter the server, a user name and a password. A server that asks for an invite code will tell you. Chats between Matrix users are end-to-end encrypted, with device verification, cross-signing and key backup.</p>
+<p>In Sennit, choose <strong>Create account</strong>, enter the server, a user name and a password. A server that asks for an invite code will tell you. Chats between Matrix users can be end-to-end encrypted, with device verification, cross-signing and key backup.</p>
 
 <h2 id="connect">3. Connect your networks</h2>
 <p>Open <strong>Settings → Messengers</strong>. Every bridge the server offers shows up with a <strong>Connect</strong> button, and Sennit walks you through the sign-in:</p>
@@ -237,7 +237,7 @@ sudo dnf install gtk3 libsecret sqlite-libs mpv-libs              # Fedora''')}
   <li><strong>One mautrix bridge per network</strong>, each optional.</li>
   <li><strong>ntfy</strong>, optional, for UnifiedPush on Android phones without Google.</li>
 </ul>
-<p>Encryption, chat history and notifications happen in the app. The server stores and forwards.</p>
+<p>Chat history and notifications happen in the app, and so does end-to-end encryption for chats between Matrix users. Bridges have to read messages to pass them on; here they do that on your own machine.</p>
 
 <h2 id="need">What you need</h2>
 <ul class="bullets">
@@ -288,7 +288,7 @@ docker compose ps        # every service "healthy" after a minute''')}
     <tr><td><code>mattermost</code></td><td>Mattermost</td><td>your Mattermost sign-in, password or token; amd64 only</td></tr>
   </tbody>
 </table>
-<p>The generated configs turn on double puppeting (a message you send from WhatsApp on your phone shows up in Sennit as yours), encryption in the rooms the bridges create, mute sync, and fetch up to 10 000 messages of history per chat when you connect. To add or drop a bridge later, change <code>BRIDGES</code>, run <code>./setup.sh</code> and <code>docker compose up -d --force-recreate</code>.</p>
+<p>The generated configs turn on double puppeting (a message you send from WhatsApp on your phone shows up in Sennit as yours), encryption between the bridges and your apps, mute sync, and fetch up to 10 000 messages of history per chat when you connect. To add or drop a bridge later, change <code>BRIDGES</code>, run <code>./setup.sh</code> and <code>docker compose up -d --force-recreate</code>.</p>
 
 <h2 id="account">The first account</h2>
 <ol class="numbered">
@@ -389,8 +389,8 @@ docker compose up -d''')}
     {
         'slug': 'sennit-web',
         'title': 'Sennit Web: your phone’s chats in a browser',
-        'short': 'Open your chats in any browser on your computer. Your phone serves the app over your network, end-to-end encrypted.',
-        'description': 'Sennit Web opens your WhatsApp, Signal, Telegram and other chats in a browser, served by your phone over your local network and end-to-end encrypted, with an optional relay for use away from home.',
+        'short': 'Open your chats in any browser on your computer. Your phone serves the app over your network, and the connection between the two is end-to-end encrypted.',
+        'description': 'Sennit Web opens your WhatsApp, Signal, Telegram and other chats in a browser, served by your phone over your local network. The connection between phone and browser is end-to-end encrypted, with an optional relay for use away from home.',
         'image': None,
         'howto': [
             ('Download the browser files', 'On the phone, open Settings → Sennit Web and download the browser files once.'),
