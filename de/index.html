@@ -56,6 +56,10 @@
   <section class="hero wrap">
     <div class="hero-text">
       <h1>Alle Chats in einer App, mit einem Assistenten, der den Überblick behält.</h1>
+      <div class="get-s"><div class="badges">
+        <a class="plausible-event-name=App+Store+click" href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="../assets/badge-app-store.svg" width="144" height="48" alt="Laden im App Store"></a>
+        <a class="plausible-event-name=Play+click" href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="../assets/badge-google-play.webp" width="161" height="48" alt="Jetzt bei Google Play"></a>
+      </div><p><a href="#start">Ohne Server starten&nbsp;→</a></p></div>
       <ul class="lines">
         <li>WhatsApp, Signal, Telegram und mehr in einem Posteingang. Wer dir über drei davon schreibt, kann ein einziger Chat sein.</li>
         <li>Der Assistent führt eine To-do-Liste aus deinen Chats, macht Sprachnachrichten zu Text und schlägt Antworten vor.</li>
@@ -65,10 +69,10 @@
         <a class="card entry" href="#own-server"><h2>Ich habe Matrix mit Bridges</h2><p>Melde dich mit deinem Konto an. Sennit sucht die Bridges auf deinem Server. Chatten ist kostenlos.</p><span>Mit meinem Server&nbsp;→</span></a>
         <a class="card entry" href="#start"><h2>Ich will einen Assistenten für meine Chats</h2><p>Leg ein Konto auf unserem kostenlosen Community-Server an und verbinde deinen ersten Messenger. Der Assistent gehört zu Sennit Pro und nutzt die KI, die du wählst.</p><span>Ohne Server starten&nbsp;→</span></a>
       </div>
-      <div class="badges">
+      <div class="get-l"><div class="badges">
         <a class="plausible-event-name=App+Store+click" href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="../assets/badge-app-store.svg" width="144" height="48" alt="Laden im App Store"></a>
         <a class="plausible-event-name=Play+click" href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="../assets/badge-google-play.webp" width="161" height="48" alt="Jetzt bei Google Play"></a>
-      </div>
+      </div></div>
       <p class="small"><a href="#download">Für den Desktop →</a></p>
       <p class="small">Open Source. Auf unserem Community-Server müssen die Bridges deine Nachrichten lesen, um sie weiterzugeben. Technisch könnten wir das also auch. Wir tun es nicht. <a href="#privacy">Was das heißt&nbsp;→</a></p>
     </div>
@@ -111,17 +115,16 @@
         <li style="--c:#5865F2">Discord</li>
         <li style="--c:#611F69">Slack</li>
         <li style="--c:#1B72E8">Google Messages</li>
-        <li style="--c:#1A73E8">Google Chat</li>
         <li style="--c:#0085FF">Bluesky</li>
         <li style="--c:#1C58D9">Mattermost</li>
         <li style="--c:#B0742A">SMS</li>
         <li style="--c:#0DBD8B">Matrix</li>
     </ul>
-    <p class="center muted">Jedes Netzwerk verbindet sich über eine Bridge auf deinem Matrix-Homeserver. QR-Code in der App scannen, fertig.</p>
+    <p class="center muted">Andere Messenger verbinden sich über eine Bridge, auf unserem Community-Server oder auf deinem eigenen. Du verbindest jeden in Sennit, mit einem Code oder per Anmeldung. Manche brauchen dafür einen zweiten Bildschirm.</p>
   </section>
 
   <section id="features" class="wrap" aria-labelledby="feat-title">
-    <h2 id="feat-title">Alles an einem Ort, nichts bei anderen</h2>
+    <h2 id="feat-title">Alles an einem Ort</h2>
     <ul class="grid">
         <li class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><h3>Ein Posteingang über Matrix-Bridges</h3><p>WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einer Liste, mit einer Leiste zum Filtern nach Netzwerk.</p></li>
         <li class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6"/><path d="M18 3v6a6 6 0 0 1-6 6"/><circle cx="12" cy="15" r="1"/></svg><h3>Zusammengeführte Kontakte</h3><p>Dieselbe Person in drei Netzwerken wird ein Chat. Jede Nachricht behält ihr Abzeichen, damit du weißt, wohin deine Antwort geht.</p></li>
@@ -152,10 +155,10 @@
   <section id="privacy" class="privacy" aria-labelledby="priv-title">
     <div class="wrap two">
       <div>
-        <h2 id="priv-title">Dein Server. Deine Bridges. Deine Daten.</h2>
+        <h2 id="priv-title">Du wählst, wo deine Chats laufen.</h2>
         <ul class="checks">
           <li>Sennit ist der Client. Nachrichten liegen auf dem Matrix-Homeserver deiner Wahl: deinem eigenen oder unserem optionalen Community-Server.</li>
-          <li>Chats zwischen Matrix-Nutzern können Ende-zu-Ende-verschlüsselt sein, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup. Eine Bridge zu einem anderen Messenger muss Nachrichten lesen, um sie weiterzugeben.</li>
+          <li>Chats zwischen Matrix-Nutzern können Ende-zu-Ende-verschlüsselt sein, mit Geräteverifizierung, Cross-Signing und Schlüssel-Backup. Eine Bridge zu einem anderen Messenger muss Nachrichten lesen, um sie weiterzugeben. Wer den Server betreibt, kann verbundene Chats also lesen.</li>
           <li>Sprach-Transkription, semantische Suche und KI können komplett auf deinem Gerät laufen.</li>
           <li>Keine Statistik in der App ohne deine Zustimmung. Keine Werbung, kein Tracking.</li>
           <li>Diese Website zählt Besuche mit Plausible, von uns in der EU gehostet: keine Cookies, keine personenbezogenen Daten.</li>
@@ -186,7 +189,7 @@
         <h3>Ohne Server</h3>
         <ol class="steps">
           <li><h4>Sennit installieren und Konto anlegen</h4><p>Unser kostenloser Community-Server ist schon eingetragen. Wähle einen Benutzernamen und ein Passwort.</p></li>
-          <li><h4>Ersten Messenger verbinden</h4><p class="note">Manche Messenger erlauben solche Verbindungen in ihren Bedingungen nicht. Konten werden selten gesperrt, aber es kann passieren.</p><p>Öffne „Einstellungen → Messenger“ und wähle „Verbinden“. Sennit zeigt dir jeden Schritt, meist einen Code zum Scannen.</p></li>
+          <li><h4>Ersten Messenger verbinden</h4><p class="note">Manche Messenger erlauben solche Verbindungen in ihren Bedingungen nicht. Konten werden selten gesperrt, aber es kann passieren.</p><p>Öffne „Einstellungen → Messenger“ und wähle „Verbinden“. Sennit zeigt dir jeden Schritt: ein Code oder eine Anmeldung. Manche brauchen einen zweiten Bildschirm.</p></li>
           <li><h4>KI für deinen Assistenten wählen</h4><p>Unter „Einstellungen → KI“: ein Modell auf deinem Gerät, dein eigener Server oder Sennit AI, unser optionaler Dienst in der EU. Der Assistent gehört zu Sennit Pro.</p></li>
           <li><h4>To-do-Liste einschalten</h4><p>Öffne die To-do-Liste über das Menü im Posteingang und schalte in ihren Einstellungen „Liste per KI pflegen“ ein.</p></li>
         </ol>
