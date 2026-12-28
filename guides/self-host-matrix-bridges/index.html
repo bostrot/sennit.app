@@ -27,7 +27,7 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "description": "Self-host a Matrix homeserver with mautrix bridges for WhatsApp, Signal, Telegram and more in one Docker Compose stack, with TLS, TURN for calls and push.", "url": "https://sennit.app/guides/self-host-matrix-bridges/", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Get a machine and a domain", "text": "A Linux machine with a public IPv4 address, Docker with the Compose plugin, and DNS records pointing at it."}, {"@type": "HowToStep", "position": 2, "name": "Open the ports", "text": "80 and 443 for the server, 3478 and a UDP range for calls."}, {"@type": "HowToStep", "position": 3, "name": "Configure and start", "text": "Clone the repository, fill in .env, run ./setup.sh and docker compose up -d."}, {"@type": "HowToStep", "position": 4, "name": "Create the first account", "text": "Register in Sennit with the invite code setup.sh printed. The first account is the admin."}, {"@type": "HowToStep", "position": 5, "name": "Connect your networks", "text": "Open Settings → Messengers in Sennit and select Connect for each bridge."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "item": "https://sennit.app/guides/self-host-matrix-bridges/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "description": "Self-host a Matrix homeserver with mautrix bridges for WhatsApp, Signal, Telegram and more in one Docker Compose stack, with TLS, TURN for calls and push.", "url": "https://sennit.app/guides/self-host-matrix-bridges/", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "name": "Eric Trenkel"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Get a machine and a domain", "text": "A Linux machine with a public IPv4 address, Docker with the Compose plugin, and DNS records pointing at it."}, {"@type": "HowToStep", "position": 2, "name": "Open the ports", "text": "80 and 443 for the server, 3478 and a UDP range for calls."}, {"@type": "HowToStep", "position": 3, "name": "Configure and start", "text": "Clone the repository, fill in .env, run ./setup.sh and docker compose up -d."}, {"@type": "HowToStep", "position": 4, "name": "Create the first account", "text": "Register in Sennit with the invite code setup.sh printed. The first account is the admin."}, {"@type": "HowToStep", "position": 5, "name": "Connect your networks", "text": "Open Settings → Messengers in Sennit and select Connect for each bridge."}], "about": {"@type": "SoftwareApplication", "name": "Sennit", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS, macOS, Windows, Linux", "url": "https://sennit.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sennit", "item": "https://sennit.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sennit.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Run your own Sennit server: Matrix and bridges with Docker Compose", "item": "https://sennit.app/guides/self-host-matrix-bridges/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
     <p class="small crumbs"><a href="/guides/">Guides</a></p>
     <h1>Run your own Sennit server: Matrix and bridges with Docker Compose</h1>
     <p class="lead">One Compose file for the homeserver, TLS, calls, push and the bridges, the same setup the public Sennit server runs.</p>
-    <p class="small">Updated 2026-12-21</p>
+    <p class="small">Updated 2026-12-28</p>
 
 <p>The public Sennit server is a Matrix homeserver with a set of bridges. If you want the same thing on your own machine, so that nobody else holds your bridged chats, the repository has it as one Docker Compose stack in <a href="https://github.com/bostrot/sennit/tree/main/tooling/selfhost"><code>tooling/selfhost</code></a>. Same programs, same versions, same bridge settings, without anything specific to our server.</p>
 <p>This page is the short version. The <a href="https://github.com/bostrot/sennit/blob/main/tooling/selfhost/README.md">full README</a> has every option.</p>
@@ -58,7 +58,7 @@
   <li><strong>One mautrix bridge per network</strong>, each optional.</li>
   <li><strong>ntfy</strong>, optional, for UnifiedPush on Android phones without Google.</li>
 </ul>
-<p>Encryption, chat history and notifications happen in the app. The server stores and forwards.</p>
+<p>Chat history and notifications happen in the app, and so does end-to-end encryption for chats between Matrix users. Bridges have to read messages to pass them on; here they do that on your own machine.</p>
 
 <h2 id="need">What you need</h2>
 <ul class="bullets">
@@ -109,7 +109,7 @@ docker compose ps        # every service &quot;healthy&quot; after a minute</cod
     <tr><td><code>mattermost</code></td><td>Mattermost</td><td>your Mattermost sign-in, password or token; amd64 only</td></tr>
   </tbody>
 </table>
-<p>The generated configs turn on double puppeting (a message you send from WhatsApp on your phone shows up in Sennit as yours), encryption in the rooms the bridges create, mute sync, and fetch up to 10 000 messages of history per chat when you connect. To add or drop a bridge later, change <code>BRIDGES</code>, run <code>./setup.sh</code> and <code>docker compose up -d --force-recreate</code>.</p>
+<p>The generated configs turn on double puppeting (a message you send from WhatsApp on your phone shows up in Sennit as yours), encryption between the bridges and your apps, mute sync, and fetch up to 10 000 messages of history per chat when you connect. To add or drop a bridge later, change <code>BRIDGES</code>, run <code>./setup.sh</code> and <code>docker compose up -d --force-recreate</code>.</p>
 
 <h2 id="account">The first account</h2>
 <ol class="numbered">
