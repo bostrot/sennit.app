@@ -102,6 +102,13 @@ section > h2 { text-align: center; margin-bottom: .8em; }
 .entry p { line-height: 1.45; }
 .entry span { color: var(--accent); font-weight: 650; margin-top: auto; padding-top: 6px; }
 .hero .badges { margin-top: 20px; }
+.get-s { display: none; }
+@media (max-width: 639px) {
+  .get-s { display: block; }
+  .get-s .badges { margin: 4px 0 0; }
+  .get-s p { margin: 12px 0 0; font-weight: 650; }
+  .get-l { display: none; }
+}
 .hero .small { margin-bottom: .6em; }
 .hero-shot { justify-self: center; width: min(320px, 78vw); position: relative; }
 .todo {
