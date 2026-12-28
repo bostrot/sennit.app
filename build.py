@@ -70,12 +70,29 @@ ICONS = {
 STRINGS = {
     'en': {
         'path': '/',
-        'title': 'Sennit – one inbox for all your messengers',
-        'description': 'Sennit is an open-source messenger that brings WhatsApp, Signal, Telegram, Instagram, LinkedIn and more into one private inbox, through Matrix bridges on your own server.',
+        'title': 'Sennit – all your chats in one app, with an assistant',
+        'description': 'WhatsApp, Signal, Telegram and more in one inbox, with an assistant that keeps a to-do list from your chats. Open source, on your own Matrix server or ours.',
         'skip': 'Skip to content',
         'nav_features': 'Features', 'nav_privacy': 'Privacy', 'nav_download': 'Download',
-        'tagline': 'Every conversation, one thread.',
-        'hero': 'One inbox for WhatsApp, Signal, Telegram, Instagram, LinkedIn and more. On your own Matrix homeserver, open source.',
+        'tagline': 'All your chats in one app, with an assistant that keeps track.',
+        'lines': [
+            'WhatsApp, Signal, Telegram and more in one inbox. Someone who writes to you on three of them can be one chat.',
+            'The assistant keeps a to-do list from your chats, turns voice messages into text and suggests replies.',
+            'You choose where it runs: your own Matrix server and bridges, or our community server.',
+        ],
+        # (section it leads to, who it is for, second line, link)
+        'entries': [
+            ('own-server', 'I run Matrix with bridges', 'Sign in with the account you have. Sennit looks for the bridges on your server. Chatting is free.', 'Use my own server'),
+            ('start', 'I want an assistant for my chats', 'Create an account on our free community server and connect your first messenger. The assistant is part of Sennit Pro and uses the AI you pick.', 'Start without a server'),
+        ],
+        'server_note': 'Open source. On our community server the bridges have to read your messages to pass them on, so technically we could too. We don’t.',
+        'server_note_link': 'What that means',
+        # The small card on the phone picture. Invented names.
+        'todo_title': 'From your chats',
+        'todos': [
+            ('Tell Nora which cake to order', 'Nora · today'),
+            ('Look for the tent for Ida', 'Ida · Friday'),
+        ],
         'desktop_link': 'Desktop downloads',
         'shot_alt': 'Sennit inbox with chats from WhatsApp, Signal and Telegram',
         'video_title': 'See it in 58 seconds',
@@ -109,12 +126,23 @@ STRINGS = {
         'media_title': 'Media on the Sennit community server',
         'media_text': 'To keep the server fast and free, we no longer keep copies of photos, videos and files forever. Bridged chats (WhatsApp, Telegram, Signal …) now load media straight from the original network when you open it, like WhatsApp does. Files sent in encrypted chats and files you upload from Sennit are kept for **30 days**. After that, older media may no longer be shown. Messages themselves stay. Save anything you want to keep to your device.',
         'how_title': 'How it works',
-        'how': [
-            ('Run a homeserver', 'Synapse or any Matrix server you control, at home or on a VPS.'),
-            ('Add bridges', 'mautrix bridges for WhatsApp, Signal, Telegram and the rest.'),
-            ('Sign in to Sennit', 'It finds your bridges and walks you through each login.'),
+        'own_title': 'With your own server',
+        'own': [
+            ('Install Sennit', 'From the App Store or Google Play, or the desktop app from GitHub.'),
+            ('Sign in with your account', 'On the sign-in screen, choose “Change server” and enter the address of your Matrix server.'),
+            ('Check your bridges', '“Settings → Messengers” shows the bridges Sennit found. You can also add one by its address.'),
         ],
-        'how_link': 'Server setup guide on GitHub',
+        'own_link': 'No server yet? Set up your own with Docker',
+        'start_title': 'Without a server',
+        'start': [
+            ('Install Sennit and create an account', 'Our free community server is already filled in. Pick a user name and a password.'),
+            ('Connect your first messenger', 'Open “Settings → Messengers” and select “Connect”. Sennit shows you each step, usually a code to scan.'),
+            ('Pick the AI for your assistant', 'Under “Settings → AI”: a model on your device, your own server or Sennit AI, our optional service in the EU. The assistant is part of Sennit Pro.'),
+            ('Turn on the to-do list', 'Open the to-do list from the inbox menu and switch on “Keep the list with AI” in its settings.'),
+        ],
+        # Shown in step 2, before the first connection.
+        'terms_note': 'Some messengers don’t allow connections like this in their terms. Accounts are rarely blocked, but it can happen.',
+        'start_link': 'Step-by-step guide',
         'pro_title': 'Free to message. Pro if you want the extras.',
         'pro_text': 'Every network, merged chats, calls, SMS, search and backups are free. Sennit Pro is a one-time purchase, no subscription, for AI replies, semantic search, voice transcription, the MCP server and the smart-home integrations. A licence key for the downloaded builds works on up to five of your devices at a time. Building from source gets you everything.',
         'download_title': 'Get Sennit',
@@ -136,12 +164,29 @@ STRINGS = {
     },
     'de': {
         'path': '/de/',
-        'title': 'Sennit – ein Posteingang für alle Messenger',
-        'description': 'Sennit ist ein Open-Source-Messenger, der WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einem privaten Posteingang vereint, über Matrix-Bridges auf deinem eigenen Server.',
+        'title': 'Sennit – alle Chats in einer App, mit einem Assistenten',
+        'description': 'WhatsApp, Signal, Telegram und mehr in einem Posteingang, mit einem Assistenten, der eine To-do-Liste aus deinen Chats führt. Open Source, auf deinem Matrix-Server oder unserem.',
         'skip': 'Zum Inhalt springen',
         'nav_features': 'Funktionen', 'nav_privacy': 'Datenschutz', 'nav_download': 'Download',
-        'tagline': 'Jedes Gespräch, ein Faden.',
-        'hero': 'Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Open Source.',
+        'tagline': 'Alle Chats in einer App, mit einem Assistenten, der den Überblick behält.',
+        'lines': [
+            'WhatsApp, Signal, Telegram und mehr in einem Posteingang. Wer dir über drei davon schreibt, kann ein einziger Chat sein.',
+            'Der Assistent führt eine To-do-Liste aus deinen Chats, macht Sprachnachrichten zu Text und schlägt Antworten vor.',
+            'Du entscheidest, wo es läuft: auf deinem Matrix-Server mit deinen Bridges oder auf unserem Community-Server.',
+        ],
+        # (section it leads to, who it is for, second line, link)
+        'entries': [
+            ('own-server', 'Ich habe Matrix mit Bridges', 'Melde dich mit deinem Konto an. Sennit sucht die Bridges auf deinem Server. Chatten ist kostenlos.', 'Mit meinem Server'),
+            ('start', 'Ich will einen Assistenten für meine Chats', 'Leg ein Konto auf unserem kostenlosen Community-Server an und verbinde deinen ersten Messenger. Der Assistent gehört zu Sennit Pro und nutzt die KI, die du wählst.', 'Ohne Server starten'),
+        ],
+        'server_note': 'Open Source. Auf unserem Community-Server müssen die Bridges deine Nachrichten lesen, um sie weiterzugeben. Technisch könnten wir das also auch. Wir tun es nicht.',
+        'server_note_link': 'Was das heißt',
+        # The small card on the phone picture. Invented names.
+        'todo_title': 'Aus deinen Chats',
+        'todos': [
+            ('Nora sagen, welche Torte', 'Nora · heute'),
+            ('Das Zelt für Ida suchen', 'Ida · Freitag'),
+        ],
         'desktop_link': 'Für den Desktop',
         'shot_alt': 'Sennit-Posteingang mit Chats aus WhatsApp, Signal und Telegram',
         'video_title': 'In 58 Sekunden erklärt',
@@ -175,12 +220,23 @@ STRINGS = {
         'media_title': 'Medien auf dem Sennit-Community-Server',
         'media_text': 'Damit der Server schnell und kostenlos bleibt, speichern wir Fotos, Videos und Dateien nicht mehr dauerhaft. In verbundenen Chats (WhatsApp, Telegram, Signal …) werden Medien jetzt beim Öffnen direkt aus dem ursprünglichen Netzwerk geladen, so wie bei WhatsApp. Dateien aus verschlüsselten Chats und Dateien, die du in Sennit hochlädst, bleiben **30 Tage** gespeichert. Danach werden ältere Medien eventuell nicht mehr angezeigt. Die Nachrichten selbst bleiben erhalten. Was du behalten willst, speichere bitte auf deinem Gerät.',
         'how_title': 'So funktioniert’s',
-        'how': [
-            ('Homeserver betreiben', 'Synapse oder ein anderer Matrix-Server unter deiner Kontrolle, zu Hause oder auf einem VPS.'),
-            ('Bridges hinzufügen', 'mautrix-Bridges für WhatsApp, Signal, Telegram und den Rest.'),
-            ('Bei Sennit anmelden', 'Die App findet deine Bridges und führt dich durch jede Anmeldung.'),
+        'own_title': 'Mit deinem Server',
+        'own': [
+            ('Sennit installieren', 'Aus dem App Store oder von Google Play, oder die Desktop-App von GitHub.'),
+            ('Mit deinem Konto anmelden', 'Wähle auf der Anmeldeseite „Server ändern“ und gib die Adresse deines Matrix-Servers ein.'),
+            ('Bridges prüfen', '„Einstellungen → Messenger“ zeigt die Bridges, die Sennit gefunden hat. Du kannst auch eine über ihre Adresse hinzufügen.'),
         ],
-        'how_link': 'Server-Anleitung auf GitHub',
+        'own_link': 'Noch kein Server? Mit Docker selbst einrichten (Englisch)',
+        'start_title': 'Ohne Server',
+        'start': [
+            ('Sennit installieren und Konto anlegen', 'Unser kostenloser Community-Server ist schon eingetragen. Wähle einen Benutzernamen und ein Passwort.'),
+            ('Ersten Messenger verbinden', 'Öffne „Einstellungen → Messenger“ und wähle „Verbinden“. Sennit zeigt dir jeden Schritt, meist einen Code zum Scannen.'),
+            ('KI für deinen Assistenten wählen', 'Unter „Einstellungen → KI“: ein Modell auf deinem Gerät, dein eigener Server oder Sennit AI, unser optionaler Dienst in der EU. Der Assistent gehört zu Sennit Pro.'),
+            ('To-do-Liste einschalten', 'Öffne die To-do-Liste über das Menü im Posteingang und schalte in ihren Einstellungen „Liste per KI pflegen“ ein.'),
+        ],
+        # Shown in step 2, before the first connection.
+        'terms_note': 'Manche Messenger erlauben solche Verbindungen in ihren Bedingungen nicht. Konten werden selten gesperrt, aber es kann passieren.',
+        'start_link': 'Schritt-für-Schritt-Anleitung (Englisch)',
         'pro_title': 'Kostenlos schreiben. Pro für die Extras.',
         'pro_text': 'Alle Netzwerke, zusammengeführte Chats, Anrufe, SMS, Suche und Backups sind kostenlos. Sennit Pro ist ein einmaliger Kauf ohne Abo, für KI-Antworten, semantische Suche, Sprach-Transkription, den MCP-Server und die Smart-Home-Integrationen. Ein Lizenzschlüssel für die heruntergeladenen Builds gilt auf bis zu fünf deiner Geräte gleichzeitig. Wer aus dem Quellcode baut, bekommt alles.',
         'download_title': 'Sennit holen',
@@ -236,8 +292,18 @@ def page(lang):
     networks = '\n'.join(
         f'        <li style="--c:{c}">{e(n)}</li>' for n, c in NETWORKS)
     points = '\n'.join(f'          <li>{e(t)}</li>' for t in s['privacy_points'])
-    how = '\n'.join(
-        f'        <li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in s['how'])
+    lines = '\n'.join(f'        <li>{e(t)}</li>' for t in s['lines'])
+    entries = '\n'.join(
+        f'''        <a class="card entry" href="#{a}"><h2>{e(t)}</h2><p>{e(d)}</p><span>{e(l)}&nbsp;→</span></a>'''
+        for a, t, d, l in s['entries'])
+    todos = '\n'.join(f'          <li>{e(t)}<small>{e(d)}</small></li>' for t, d in s['todos'])
+    own = '\n'.join(
+        f'          <li><h4>{e(t)}</h4><p>{e(d)}</p></li>' for t, d in s['own'])
+    start = '\n'.join(
+        f'          <li><h4>{e(t)}</h4>'
+        + (f'''<p class="note">{e(s['terms_note'])}</p>''' if i == 1 else '')
+        + f'<p>{e(d)}</p></li>' for i, (t, d) in enumerate(s['start']))
+    og = f"{SITE}/assets/og{'-de' if lang == 'de' else ''}.jpg"
     shot = f'{p}assets/phone-{lang}'
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -258,14 +324,14 @@ def page(lang):
 <meta property="og:title" content="{e(s['title'])}">
 <meta property="og:description" content="{e(s['description'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'de_DE' if lang == 'de' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(s['title'])}">
 <meta name="twitter:description" content="{e(s['description'])}">
-<meta name="twitter:image" content="{SITE}/assets/og.jpg">
+<meta name="twitter:image" content="{og}">
 <meta name="apple-itunes-app" content="app-id=6804951341">
 <link rel="icon" href="{p}favicon.ico" sizes="32x32">
 <link rel="icon" href="{p}assets/icon-192.png" type="image/png" sizes="192x192">
@@ -293,15 +359,27 @@ def page(lang):
   <section class="hero wrap">
     <div class="hero-text">
       <h1>{e(s['tagline'])}</h1>
-      <p class="lead">{e(s['hero'])}</p>
+      <ul class="lines">
+{lines}
+      </ul>
+      <div class="entries">
+{entries}
+      </div>
       {badges(s, p)}
       <p class="small"><a href="#download">{e(s['desktop_link'])} →</a></p>
+      <p class="small">{e(s['server_note'])} <a href="#privacy">{e(s['server_note_link'])}&nbsp;→</a></p>
     </div>
     <div class="hero-shot">
       <picture>
         <source srcset="{shot}-03_inbox_dark.webp" media="(prefers-color-scheme: dark)">
         <img src="{shot}-01_inbox_light.webp" width="440" height="956" alt="{e(s['shot_alt'])}" fetchpriority="high">
       </picture>
+      <div class="todo" aria-hidden="true">
+        <p>{e(s['todo_title'])}</p>
+        <ul>
+{todos}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -355,17 +433,30 @@ def page(lang):
 {points}
         </ul>
         <p><a href="{PRIVACY}">{e(s['privacy'])} →</a></p>
-        <div class="media-note">
-          <h3>{e(s['media_title'])}</h3>
-          <p>{strong(s['media_text'])}</p>
-        </div>
       </div>
-      <div>
-        <h2>{e(s['how_title'])}</h2>
+      <div class="media-note">
+        <h3>{e(s['media_title'])}</h3>
+        <p>{strong(s['media_text'])}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title">{e(s['how_title'])}</h2>
+    <div class="two">
+      <div id="own-server">
+        <h3>{e(s['own_title'])}</h3>
         <ol class="steps">
-{how}
+{own}
         </ol>
-        <p><a href="{GITHUB}#getting-started">{e(s['how_link'])} →</a></p>
+        <p><a href="/guides/self-host-matrix-bridges/">{e(s['own_link'])} →</a></p>
+      </div>
+      <div id="start">
+        <h3>{e(s['start_title'])}</h3>
+        <ol class="steps">
+{start}
+        </ol>
+        <p><a href="/guides/get-started/">{e(s['start_link'])} →</a></p>
       </div>
     </div>
   </section>
