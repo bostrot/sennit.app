@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sennit – ein Posteingang für alle Messenger</title>
-<meta name="description" content="Sennit ist ein Open-Source-Messenger, der WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einem privaten Posteingang vereint, über Matrix-Bridges auf deinem eigenen Server.">
+<title>Sennit – alle Chats in einer App, mit einem Assistenten</title>
+<meta name="description" content="WhatsApp, Signal, Telegram und mehr in einem Posteingang, mit einem Assistenten, der eine To-do-Liste aus deinen Chats führt. Open Source, auf deinem Matrix-Server oder unserem.">
 <link rel="canonical" href="https://sennit.app/de/">
 <link rel="alternate" hreflang="en" href="https://sennit.app/">
 <link rel="alternate" hreflang="de" href="https://sennit.app/de/">
@@ -14,17 +14,17 @@
 <meta name="theme-color" content="#110f1a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sennit">
-<meta property="og:title" content="Sennit – ein Posteingang für alle Messenger">
-<meta property="og:description" content="Sennit ist ein Open-Source-Messenger, der WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einem privaten Posteingang vereint, über Matrix-Bridges auf deinem eigenen Server.">
+<meta property="og:title" content="Sennit – alle Chats in einer App, mit einem Assistenten">
+<meta property="og:description" content="WhatsApp, Signal, Telegram und mehr in einem Posteingang, mit einem Assistenten, der eine To-do-Liste aus deinen Chats führt. Open Source, auf deinem Matrix-Server oder unserem.">
 <meta property="og:url" content="https://sennit.app/de/">
-<meta property="og:image" content="https://sennit.app/assets/og.jpg">
+<meta property="og:image" content="https://sennit.app/assets/og-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sennit – ein Posteingang für alle Messenger">
-<meta name="twitter:description" content="Sennit ist ein Open-Source-Messenger, der WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr in einem privaten Posteingang vereint, über Matrix-Bridges auf deinem eigenen Server.">
-<meta name="twitter:image" content="https://sennit.app/assets/og.jpg">
+<meta name="twitter:title" content="Sennit – alle Chats in einer App, mit einem Assistenten">
+<meta name="twitter:description" content="WhatsApp, Signal, Telegram und mehr in einem Posteingang, mit einem Assistenten, der eine To-do-Liste aus deinen Chats führt. Open Source, auf deinem Matrix-Server oder unserem.">
+<meta name="twitter:image" content="https://sennit.app/assets/og-de.jpg">
 <meta name="apple-itunes-app" content="app-id=6804951341">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
@@ -55,19 +55,35 @@
 <main id="main">
   <section class="hero wrap">
     <div class="hero-text">
-      <h1>Jedes Gespräch, ein Faden.</h1>
-      <p class="lead">Ein Posteingang für WhatsApp, Signal, Telegram, Instagram, LinkedIn und mehr. Auf deinem eigenen Matrix-Homeserver, Open Source.</p>
+      <h1>Alle Chats in einer App, mit einem Assistenten, der den Überblick behält.</h1>
+      <ul class="lines">
+        <li>WhatsApp, Signal, Telegram und mehr in einem Posteingang. Wer dir über drei davon schreibt, kann ein einziger Chat sein.</li>
+        <li>Der Assistent führt eine To-do-Liste aus deinen Chats, macht Sprachnachrichten zu Text und schlägt Antworten vor.</li>
+        <li>Du entscheidest, wo es läuft: auf deinem Matrix-Server mit deinen Bridges oder auf unserem Community-Server.</li>
+      </ul>
+      <div class="entries">
+        <a class="card entry" href="#own-server"><h2>Ich habe Matrix mit Bridges</h2><p>Melde dich mit deinem Konto an. Sennit sucht die Bridges auf deinem Server. Chatten ist kostenlos.</p><span>Mit meinem Server&nbsp;→</span></a>
+        <a class="card entry" href="#start"><h2>Ich will einen Assistenten für meine Chats</h2><p>Leg ein Konto auf unserem kostenlosen Community-Server an und verbinde deinen ersten Messenger. Der Assistent gehört zu Sennit Pro und nutzt die KI, die du wählst.</p><span>Ohne Server starten&nbsp;→</span></a>
+      </div>
       <div class="badges">
         <a class="plausible-event-name=App+Store+click" href="https://apps.apple.com/app/sennit-messenger/id6804951341"><img src="../assets/badge-app-store.svg" width="144" height="48" alt="Laden im App Store"></a>
         <a class="plausible-event-name=Play+click" href="https://play.google.com/store/apps/details?id=com.bostrot.weft"><img src="../assets/badge-google-play.webp" width="161" height="48" alt="Jetzt bei Google Play"></a>
       </div>
       <p class="small"><a href="#download">Für den Desktop →</a></p>
+      <p class="small">Open Source. Auf unserem Community-Server müssen die Bridges deine Nachrichten lesen, um sie weiterzugeben. Technisch könnten wir das also auch. Wir tun es nicht. <a href="#privacy">Was das heißt&nbsp;→</a></p>
     </div>
     <div class="hero-shot">
       <picture>
         <source srcset="../assets/phone-de-03_inbox_dark.webp" media="(prefers-color-scheme: dark)">
         <img src="../assets/phone-de-01_inbox_light.webp" width="440" height="956" alt="Sennit-Posteingang mit Chats aus WhatsApp, Signal und Telegram" fetchpriority="high">
       </picture>
+      <div class="todo" aria-hidden="true">
+        <p>Aus deinen Chats</p>
+        <ul>
+          <li>Nora sagen, welche Torte<small>Nora · heute</small></li>
+          <li>Das Zelt für Ida suchen<small>Ida · Freitag</small></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -146,19 +162,35 @@
           <li>Open Source unter AGPL-3.0. Lesen, bauen, selbst hosten.</li>
         </ul>
         <p><a href="https://erictrenkel.com/apps/sennit/privacy.html">Datenschutz →</a></p>
-        <div class="media-note">
-          <h3>Medien auf dem Sennit-Community-Server</h3>
-          <p>Damit der Server schnell und kostenlos bleibt, speichern wir Fotos, Videos und Dateien nicht mehr dauerhaft. In verbundenen Chats (WhatsApp, Telegram, Signal …) werden Medien jetzt beim Öffnen direkt aus dem ursprünglichen Netzwerk geladen, so wie bei WhatsApp. Dateien aus verschlüsselten Chats und Dateien, die du in Sennit hochlädst, bleiben <strong>30 Tage</strong> gespeichert. Danach werden ältere Medien eventuell nicht mehr angezeigt. Die Nachrichten selbst bleiben erhalten. Was du behalten willst, speichere bitte auf deinem Gerät.</p>
-        </div>
       </div>
-      <div>
-        <h2>So funktioniert’s</h2>
+      <div class="media-note">
+        <h3>Medien auf dem Sennit-Community-Server</h3>
+        <p>Damit der Server schnell und kostenlos bleibt, speichern wir Fotos, Videos und Dateien nicht mehr dauerhaft. In verbundenen Chats (WhatsApp, Telegram, Signal …) werden Medien jetzt beim Öffnen direkt aus dem ursprünglichen Netzwerk geladen, so wie bei WhatsApp. Dateien aus verschlüsselten Chats und Dateien, die du in Sennit hochlädst, bleiben <strong>30 Tage</strong> gespeichert. Danach werden ältere Medien eventuell nicht mehr angezeigt. Die Nachrichten selbst bleiben erhalten. Was du behalten willst, speichere bitte auf deinem Gerät.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title">So funktioniert’s</h2>
+    <div class="two">
+      <div id="own-server">
+        <h3>Mit deinem Server</h3>
         <ol class="steps">
-        <li><h3>Homeserver betreiben</h3><p>Synapse oder ein anderer Matrix-Server unter deiner Kontrolle, zu Hause oder auf einem VPS.</p></li>
-        <li><h3>Bridges hinzufügen</h3><p>mautrix-Bridges für WhatsApp, Signal, Telegram und den Rest.</p></li>
-        <li><h3>Bei Sennit anmelden</h3><p>Die App findet deine Bridges und führt dich durch jede Anmeldung.</p></li>
+          <li><h4>Sennit installieren</h4><p>Aus dem App Store oder von Google Play, oder die Desktop-App von GitHub.</p></li>
+          <li><h4>Mit deinem Konto anmelden</h4><p>Wähle auf der Anmeldeseite „Server ändern“ und gib die Adresse deines Matrix-Servers ein.</p></li>
+          <li><h4>Bridges prüfen</h4><p>„Einstellungen → Messenger“ zeigt die Bridges, die Sennit gefunden hat. Du kannst auch eine über ihre Adresse hinzufügen.</p></li>
         </ol>
-        <p><a href="https://github.com/bostrot/sennit#getting-started">Server-Anleitung auf GitHub →</a></p>
+        <p><a href="/guides/self-host-matrix-bridges/">Noch kein Server? Mit Docker selbst einrichten (Englisch) →</a></p>
+      </div>
+      <div id="start">
+        <h3>Ohne Server</h3>
+        <ol class="steps">
+          <li><h4>Sennit installieren und Konto anlegen</h4><p>Unser kostenloser Community-Server ist schon eingetragen. Wähle einen Benutzernamen und ein Passwort.</p></li>
+          <li><h4>Ersten Messenger verbinden</h4><p class="note">Manche Messenger erlauben solche Verbindungen in ihren Bedingungen nicht. Konten werden selten gesperrt, aber es kann passieren.</p><p>Öffne „Einstellungen → Messenger“ und wähle „Verbinden“. Sennit zeigt dir jeden Schritt, meist einen Code zum Scannen.</p></li>
+          <li><h4>KI für deinen Assistenten wählen</h4><p>Unter „Einstellungen → KI“: ein Modell auf deinem Gerät, dein eigener Server oder Sennit AI, unser optionaler Dienst in der EU. Der Assistent gehört zu Sennit Pro.</p></li>
+          <li><h4>To-do-Liste einschalten</h4><p>Öffne die To-do-Liste über das Menü im Posteingang und schalte in ihren Einstellungen „Liste per KI pflegen“ ein.</p></li>
+        </ol>
+        <p><a href="/guides/get-started/">Schritt-für-Schritt-Anleitung (Englisch) →</a></p>
       </div>
     </div>
   </section>
