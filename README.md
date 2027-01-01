@@ -19,3 +19,6 @@ The press kit lives at `/press/`. Its texts and file lists are in `build.py`
 when a file in it does. Swap a screenshot or video by replacing the file under
 `press/assets/` (and its preview in `press/assets/preview/`, a WebP at 440 px
 wide for phones, 640 for the tablet, 1400 for desktop) and run `build.py`.
+
+## Chat
+Questions or ideas? Join the Matrix room for all bostrot projects: [#bostrot:matrix.aachen.dev](https://matrix.to/#/#bostrot:matrix.aachen.dev). Please report bugs as issues.
